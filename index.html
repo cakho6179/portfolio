@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Nguyen Van Son - AI Engineer & Kaggle Expert. Specializing in LLMs, RAG Systems, and Machine Learning.">
+    <meta name="keywords"
+        content="AI Engineer, Kaggle Expert, Machine Learning, Deep Learning, LLM, RAG, Python, PyTorch">
+    <meta name="author" content="Nguyen Van Son">
+    <title>NOS | AI Engineer & Kaggle Expert</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Son Van Nguyen | AI Engineer & Kaggle Expert">
+    <meta property="og:description"
+        content="AI Engineer specializing in LLMs, RAG Systems, and Deep Learning. Kaggle Expert ranked Top 2% globally.">
+    <meta property="og:image" content="https://noskaiser2310.github.io/portfolio/og-image.png">
+    <meta property="og:url" content="https://noskaiser2310.github.io/portfolio/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Son Van Nguyen | AI Engineer">
+    <meta name="twitter:description"
+        content="AI Engineer & Kaggle Expert. Top 2% globally. Building intelligent systems with LLMs and RAG.">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Scroll Progress -->
+    <div class="scroll-progress">
+        <div class="scroll-progress-bar"></div>
+    </div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-bracket">&lt;</span>NOS<span class="logo-bracket">/&gt;</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>Available for opportunities</span>
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">Hi, I'm <span class="gradient-text">Son Van Nguyen</span></span>
+                <span class="title-line typing-line">
+                    <span id="typing-text" class="gradient-text-alt"></span>
+                    <span class="typing-cursor">|</span>
+                </span>
+            </h1>
+            <p class="hero-description">
+                Building intelligent systems with <strong>LLMs</strong>, <strong>RAG Architectures</strong>, and
+                <strong>Deep Learning</strong>.
+                Top 2% globally in Kaggle competitions with multiple NeurIPS medals.
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary">
+                    <span>View My Work</span>
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="2">0</span><span class="stat-symbol">%</span>
+                    <span class="stat-label">Top Global Rank</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="3">0</span><span class="stat-symbol">+</span>
+                    <span class="stat-label">Kaggle Medals</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number" data-target="1413">0</span>
+                    <span class="stat-label">Competition Rank</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <span class="window-title">model.py</span>
+                </div>
+                <pre class="code-content"><code><span class="keyword">class</span> <span class="class-name">AIEngineer</span>:
+    <span class="keyword">def</span> <span class="function">__init__</span>(<span class="param">self</span>):
+        <span class="param">self</span>.name = <span class="string">"Son Van Nguyen"</span>
+        <span class="param">self</span>.role = <span class="string">"AI Engineer"</span>
+        <span class="param">self</span>.skills = [
+            <span class="string">"LLMs"</span>, <span class="string">"RAG"</span>,
+            <span class="string">"PyTorch"</span>, <span class="string">"ML"</span>
+        ]
+        <span class="param">self</span>.kaggle = <span class="string">"Expert"</span>
+    
+    <span class="keyword">def</span> <span class="function">build_future</span>(<span class="param">self</span>):
+        <span class="keyword">return</span> <span class="string">"🚀 Shipping AI"</span></code></pre>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span>Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Turning Complex Data Into <span class="gradient-text">Intelligent
+                        Solutions</span></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-content fade-in">
+                    <p class="about-text lead">
+                        I'm an AI Engineering student at <strong>FPT University</strong>, passionate about pushing the
+                        boundaries of machine learning and building production-ready AI systems.
+                    </p>
+                    <p class="about-text">
+                        My journey in AI started with curiosity about how machines learn, and has evolved into a deep
+                        expertise in <strong>Large Language Models</strong>, <strong>Retrieval-Augmented
+                            Generation</strong>, and <strong>competitive machine learning</strong>.
+                    </p>
+                    <p class="about-text">
+                        As a <strong>Kaggle Expert</strong> ranked in the top 2% globally, I've proven my ability to
+                        tackle complex real-world problems and deliver high-performance solutions. I thrive on
+                        challenges that require both theoretical understanding and practical engineering skills.
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-card fade-in" data-tilt>
+                            <div class="highlight-icon">🎓</div>
+                            <div class="highlight-content">
+                                <h4>Education</h4>
+                                <p>B.E. in Artificial Intelligence</p>
+                                <span class="highlight-meta">FPT University • 2023 - Present</span>
+                            </div>
+                        </div>
+                        <div class="highlight-card fade-in" data-tilt>
+                            <div class="highlight-icon">🏆</div>
+                            <div class="highlight-content">
+                                <h4>Kaggle Expert</h4>
+                                <p>Competitions & Notebooks</p>
+                                <span class="highlight-meta">Top 1% in Notebooks</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="coursework-tags fade-in">
+                        <h4 class="coursework-title">Relevant Coursework</h4>
+                        <div class="tag-cloud">
+                            <span class="course-tag">Data Structures & Algorithms</span>
+                            <span class="course-tag">Linear Algebra</span>
+                            <span class="course-tag">Machine Learning</span>
+                            <span class="course-tag">Deep Learning</span>
+                            <span class="course-tag">Database Systems</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual fade-in">
+                    <div class="profile-frame">
+                        <div class="profile-image">
+                            <div class="profile-placeholder">
+                                <span class="initials">NS</span>
+                            </div>
+                        </div>
+                        <div class="profile-decoration"></div>
+                    </div>
+                    <div class="floating-badge badge-1">
+                        <img src="https://www.kaggle.com/static/images/tiers/expert.svg" alt="Kaggle Expert"
+                            class="badge-icon">
+                        <span>Expert</span>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <span class="emoji">🥈</span>
+                        <span>NeurIPS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section projects">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Featured Projects</span>
+                <h2 class="section-title">Building <span class="gradient-text">Real-World</span> AI Systems</h2>
+            </div>
+            <div class="projects-grid">
+                <!-- Project 1: RagLaw -->
+                <article class="project-card featured fade-in" data-tilt>
+                    <div class="project-header">
+                        <div class="project-type">
+                            <span class="type-badge system">End-to-End</span>
+                            <span class="type-badge featured-badge">Featured</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/noskaiser2310" target="_blank" class="project-link"
+                                aria-label="GitHub">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">RagLaw — Agentic Legal RAG Chatbot</h3>
+                        <p class="project-context">2026 • End-to-End System</p>
+                        <p class="project-description">
+                            Designed and implemented an Agentic Retrieval-Augmented Generation system using LangGraph
+                            stateful orchestration to dynamically route legal queries across vector search, knowledge
+                            graph traversal, or direct LLM response.
+                        </p>
+                        <ul class="project-highlights">
+                            <li>LangGraph stateful orchestration with dynamic query routing</li>
+                            <li>History-aware query reformulation for multi-turn conversations</li>
+                            <li>Hybrid retrieval: vector search + knowledge graph traversal</li>
+                        </ul>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">LangGraph</span>
+                            <span class="tech-tag">RAG</span>
+                            <span class="tech-tag">Knowledge Graph</span>
+                            <span class="tech-tag">LLM</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2: NeurIPS Polymer -->
+                <article class="project-card fade-in" data-tilt>
+                    <div class="project-header">
+                        <div class="project-type">
+                            <span class="type-badge medal silver">🥈 Silver Medal</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" class="project-link"
+                                aria-label="Kaggle">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.281.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.075.339" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">NeurIPS Open Polymer Prediction</h3>
+                        <p class="project-context">Rank 51/2240 • Top 2% Globally</p>
+                        <p class="project-description">
+                            Developed a high-performance ML pipeline to predict polymer properties, ranking in the Top
+                            2% globally. Engineered complex molecular features using RDKit for SMILES canonicalization.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">PyTorch</span>
+                            <span class="tech-tag">RDKit</span>
+                            <span class="tech-tag">Feature Engineering</span>
+                            <span class="tech-tag">SMILES</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3: Code Golf -->
+                <article class="project-card fade-in" data-tilt>
+                    <div class="project-header">
+                        <div class="project-type">
+                            <span class="type-badge medal bronze">🥉 Bronze Medal</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" class="project-link"
+                                aria-label="Kaggle">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.281.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.075.339" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">NeurIPS Google Code Golf Championship</h3>
+                        <p class="project-context">Top 10% • 2025</p>
+                        <p class="project-description">
+                            Solved complex algorithmic problems with minimal code characters, demonstrating deep mastery
+                            of Python internals and advanced optimization techniques for computational efficiency.
+                        </p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Algorithms</span>
+                            <span class="tech-tag">Optimization</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section achievements">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Achievements</span>
+                <h2 class="section-title">Proven Track Record of <span class="gradient-text">Excellence</span></h2>
+            </div>
+            <div class="achievements-showcase">
+                <div class="achievement-main fade-in">
+                    <div class="kaggle-card" data-tilt>
+                        <div class="kaggle-header">
+                            <img src="https://www.kaggle.com/static/images/site-logo.svg" alt="Kaggle"
+                                class="kaggle-logo">
+                            <span class="kaggle-tier">Expert</span>
+                        </div>
+                        <div class="kaggle-stats">
+                            <div class="kaggle-stat">
+                                <span class="kaggle-stat-value">1,249</span>
+                                <span class="kaggle-stat-label">Competition Rank</span>
+                                <span class="kaggle-stat-total">/ 202,776</span>
+                            </div>
+                            <div class="kaggle-stat">
+                                <span class="kaggle-stat-value">394</span>
+                                <span class="kaggle-stat-label">Notebooks Rank</span>
+                                <span class="kaggle-stat-total">/ 53,991</span>
+                            </div>
+                        </div>
+                        <div class="kaggle-medals">
+                            <div class="medal-item">
+                                <span class="medal silver">🥈</span>
+                                <span>Silver</span>
+                            </div>
+                            <div class="medal-item">
+                                <span class="medal bronze">🥉</span>
+                                <span>Bronze</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="achievement-list">
+                    <div class="achievement-item fade-in" data-tilt>
+                        <div class="achievement-icon">🏆</div>
+                        <div class="achievement-content">
+                            <h4>NeurIPS Competition Finalist</h4>
+                            <p>Top 2% globally in Open Polymer Prediction Challenge</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item fade-in" data-tilt>
+                        <div class="achievement-icon">👨‍🏫</div>
+                        <div class="achievement-content">
+                            <h4>FPTU Data Science Club Core</h4>
+                            <p>Designed curriculum for Python, SQL, and ML training. Organized AI seminars on LLMs &
+                                RAG.</p>
+                        </div>
+                    </div>
+                    <div class="achievement-item fade-in" data-tilt>
+                        <div class="achievement-icon">📚</div>
+                        <div class="achievement-content">
+                            <h4>Community Contributor</h4>
+                            <p>Shared reproducible notebooks on deep learning, optimization, and LLM/RAG techniques</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section skills">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Tech Stack</span>
+                <h2 class="section-title">Tools & Technologies I <span class="gradient-text">Work With</span></h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category fade-in" data-tilt>
+                    <h3 class="category-title">
+                        <span class="category-icon">🧠</span>
+                        AI & Machine Learning
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">LLMs (Qwen, Llama)</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">RAG Architectures</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Deep Learning</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Machine Learning</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in" data-tilt>
+                    <h3 class="category-title">
+                        <span class="category-icon">⚡</span>
+                        Frameworks & Tools
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">PyTorch</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Hugging Face</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Scikit-learn</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">FastAPI</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category fade-in" data-tilt>
+                    <h3 class="category-title">
+                        <span class="category-icon">💻</span>
+                        Languages & DevOps
+                    </h3>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <span class="skill-name">Python</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">SQL</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Docker</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <span class="skill-name">Git/GitHub</span>
+                            <div class="skill-bar">
+                                <div class="skill-progress" style="--progress: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-content fade-in">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2 class="section-title">Let's Build Something <span class="gradient-text">Amazing</span> Together
+                    </h2>
+                    <p class="contact-description">
+                        I'm always open to discussing new opportunities, AI projects, or just having a chat about the
+                        latest in machine learning. Feel free to reach out!
+                    </p>
+                    <div class="contact-links">
+                        <a href="mailto:dzson231@gmail.com" class="contact-link email">
+                            <div class="link-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div class="link-content">
+                                <span class="link-label">Email</span>
+                                <span class="link-value">dzson231@gmail.com</span>
+                            </div>
+                        </a>
+                        <a href="tel:+84987209198" class="contact-link phone">
+                            <div class="link-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div class="link-content">
+                                <span class="link-label">Phone</span>
+                                <span class="link-value">(+84) 987 209 198</span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/"
+                            target="_blank" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                            </svg>
+                        </a>
+                        <a href="https://github.com/noskaiser2310" target="_blank" class="social-link"
+                            aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" class="social-link"
+                            aria-label="Kaggle">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.33-.246.495-.246h3.239c.144 0 .236.06.281.18.046.149.034.255-.036.315l-6.555 6.344 6.836 8.507c.095.104.117.208.075.339" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-visual fade-in">
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="window-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">contact.sh</span>
+                        </div>
+                        <div class="terminal-content">
+                            <p><span class="prompt">$</span> <span class="command">echo</span> $EMAIL</p>
+                            <p class="output">dzson231@gmail.com</p>
+                            <p><span class="prompt">$</span> <span class="command">echo</span> $LOCATION</p>
+                            <p class="output">Hanoi, Vietnam 🇻🇳</p>
+                            <p><span class="prompt">$</span> <span class="command">echo</span> $STATUS</p>
+                            <p class="output success">✓ Open to opportunities</p>
+                            <p><span class="prompt">$</span> <span class="cursor">_</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">
+                    Designed & Built by <strong>Son Van Nguyen</strong> with ☕ and 🎯
+                </p>
+                <p class="footer-copyright">© <span id="year"></span> NOS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
