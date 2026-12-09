@@ -1,404 +1,483 @@
-/* ============================================
-   NOS PORTFOLIO - JavaScript v2
-   Particle System, Typing Effect, 3D Tilt
-   ============================================ */
+/* ==========================================================================
+   Nguyen Van Son — Portfolio Interactions (Vanilla ES6, zero dependencies)
+   Metrics synced with 06_CAREER_ASSETS/cv-hub/knowledge-base/ &
+   D:\VSF\tweet_topic_benchmark\results\datafirst_full_report_data.json
+   ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-    initParticleCanvas();
-    initScrollProgress();
-    initNavbar();
-    initMobileMenu();
-    initScrollAnimations();
-    initSmoothScroll();
-    initStatsCounter();
-    initSkillBars();
-    initTypingAnimation();
-    init3DTilt();
-    initDynamicYear();
-});
+(() => {
+  "use strict";
 
-/* ===== PARTICLE CANVAS ===== */
-function initParticleCanvas() {
-    const canvas = document.getElementById('particle-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+  document.documentElement.classList.add("js-ready");
 
-    let width, height;
-    let particles = [];
-    let mouse = { x: -1000, y: -1000 };
-    const particleCount = 60;
-    const connectionDistance = 150;
-    const mouseRadius = 120;
+  const ITSS_GATES = [
+    {
+      code: "GATE 01 / INPUT BOUNDARY",
+      pill: "ISOLATION: 6 BUs",
+      heading: "Pre-inference PII Scrubbing & Tenant Scoping",
+      body: "Incoming tickets are scoped to one of 6 isolated business units before any model call. Personal identifiers are redacted at ingestion so downstream LLM prompts, vector lookups, and audit logs preserve tenant boundaries.",
+      input: "raw_ticket + tenant_id",
+      output: "sanitized_payload + policy_ctx",
+    },
+    {
+      code: "GATE 02 / HYBRID ROUTING",
+      pill: "MEAN: 34.5 MS · 100% P1",
+      heading: "Rule-Based Fast Path + Offline-First LLM Triage",
+      body: "High-precision deterministic rules classify urgent patterns immediately without waiting on remote inference, falling back to structured LLM reasoning (and offline-safe defaults) with Platt-calibrated confidence scores. Reaches 100% P1 recall and 98.3% routing accuracy.",
+      input: "sanitized_payload",
+      output: "priority, route_action, p_cal",
+    },
+    {
+      code: "GATE 03 / KNOWLEDGE GROUNDING",
+      pill: "37 SOPS · 75% HELD-OUT",
+      heading: "SOP-Grounded TF-IDF Retrieval",
+      body: "Grounds self-service remediation drafts against 37 tenant-scoped Standard Operating Procedures using lightweight TF-IDF retrieval to keep latency low and answers traceable. Hit 75% retrieval accuracy on the 30-case held-out split.",
+      input: "query + business_unit",
+      output: "top_k_sops + draft_resolution",
+    },
+    {
+      code: "GATE 04 / HUMAN OVERSIGHT",
+      pill: "AUDIT: POSTGRESQL",
+      heading: "Human-in-the-Loop Approval & Persistence",
+      body: "Low-confidence or high-severity P1 actions pause for operator sign-off in the React dashboard rather than executing blindly. Every routing decision, calibration score, and approval state persists to PostgreSQL via FastAPI.",
+      input: "draft_resolution + p_cal",
+      output: "approved_ticket | hitl_queue",
+    },
+  ];
 
-    function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+  // Exact reconciled test_2021 (@0.5, seed 42, Tesla T4) figures from datafirst_full_report_data.json
+  const ABLATION_STAGES = [
+    {
+      id: "S0",
+      name: "S0 — Baseline (BERT-base + BCE)",
+      delta: "Reference · Ep 5",
+      deltaNeutral: true,
+      desc: "Stock bert-base-uncased (109.7M params, 0 tweets pre-trained) with tanh BertPooler, uniform learning rate, and unweighted BCE loss.",
+      macro: 46.72,
+      micro: 69.5,
+      tail: 33.5,
+      em: "47.59%",
+      ece: "0.0056",
+      ms: "2.06 ms",
+    },
+    {
+      id: "S1",
+      name: "S1 — + TweetErrorFixCleaner (G1)",
+      delta: "+6.78 Ma-F1 · Ep 6",
+      desc: "Strips {@Entity@} wrappers, fixes broken contractions, segments glued/compound hashtags, and verbalizes emojis before WordPiece (gains occur at @0.5; empty predictions cut 126 → 53).",
+      macro: 53.5,
+      micro: 70.93,
+      tail: 41.53,
+      em: "47.83%",
+      ece: "0.0093",
+      ms: "2.01 ms",
+    },
+    {
+      id: "S2",
+      name: "S2 — + Direct [CLS] Head & DiffLR 25× (G2)",
+      delta: "+8.95 Ma-F1 vs S0 · Ep 10",
+      desc: "Removes saturating tanh BertPooler in favor of a direct linear head trained with differential learning rates (2e-5 backbone / 5e-4 head).",
+      macro: 55.67,
+      micro: 71.32,
+      tail: 44.56,
+      em: "46.58%",
+      ece: "0.0284",
+      ms: "1.88 ms",
+    },
+    {
+      id: "S3",
+      name: "S3 — + Soft W-BCE, LLRD, Hybrid Pool & MSD (G3)",
+      delta: "+10.26 Ma-F1 vs S0 · Ep 5",
+      desc: "Adds layer-wise LR decay (0.95), residual hybrid pooling ([CLS] + mean + additive attention), 5-way multi-sample dropout, and Soft Weighted BCE (shown de-biased β* = 0.324; raw S3a is 56.83 Ma / 71.42 Mi).",
+      macro: 56.98,
+      micro: 71.75,
+      tail: 47.56,
+      em: "46.69%",
+      ece: "0.0218",
+      ms: "2.01 ms",
+    },
+    {
+      id: "S4a",
+      name: "S4a — + Warmup EMA 0.995 (Raw @0.5)",
+      delta: "+14.94 Ma-F1 (704 FP) · Ep 3",
+      desc: "EMA smoothing converges at Epoch 3 and flattens temporal drift, but raw weighted-BCE logits inflate false positives to 704 (1,417 total errors — worse than S0's 1,391; rejected in favor of calibrated S4).",
+      macro: 61.66,
+      micro: 72.74,
+      tail: 55.95,
+      em: "47.83%",
+      ece: "0.0208",
+      ms: "1.83 ms",
+    },
+    {
+      id: "S4",
+      name: "S4 — + ValNLL Bayes Logit De-bias (Champion)",
+      delta: "+14.26 Ma-F1 vs S0 · Ep 3",
+      desc: "1-parameter Bayes prior adjustment (β* = 0.657 fit on val_2020, 0 ms overhead) cuts 209 false positives vs S4a (McNemar p < 10⁻⁵) and reduces ECE by 44.2% while crossing 50% Exact Match.",
+      macro: 60.98,
+      micro: 73.46,
+      tail: 55.47,
+      em: "50.09%",
+      ece: "0.0116",
+      ms: "1.83 ms",
+    },
+  ];
+
+  const CITATION_TEXT =
+    "Nguyen Van Son et al. (2026). TRIAGEGEIST: Predicting 5-Level Emergency Severity Index Using Ordinal Regression on NHAMCS Data. Accepted for Oral Presentation, 2nd International Conference on Advanced Information Technology and Computing (ICAITech 2026).";
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 2200);
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(label);
+    } catch {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      showToast(label);
     }
-    resize();
-    window.addEventListener('resize', resize);
+  }
 
-    document.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
+  /* 1. Clock & year */
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const clockEl = document.getElementById("localClock");
+  function updateClock() {
+    if (!clockEl) return;
+    try {
+      const formatted = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date());
+      clockEl.textContent = `${formatted} ICT`;
+    } catch {
+      clockEl.textContent = "ICT +07";
+    }
+  }
+  updateClock();
+  window.setInterval(updateClock, 30000);
+
+  /* 2. Mobile drawer */
+  const menuBtn = document.getElementById("menuBtn");
+  const drawer = document.getElementById("mobileDrawer");
+  function setDrawer(open) {
+    if (!menuBtn || !drawer) return;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    drawer.hidden = !open;
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", () => setDrawer(drawer.hidden));
+    drawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setDrawer(false));
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !drawer.hidden) {
+        setDrawer(false);
+        menuBtn.focus();
+      }
+    });
+  }
+
+  /* 3. Copy email & citation buttons */
+  document.querySelectorAll(".copy-email-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const email = btn.getAttribute("data-email") || "dzson231@gmail.com";
+      copyText(email, `Copied ${email}`);
+    });
+  });
+
+  const citationBtn = document.getElementById("copyCitationBtn");
+  if (citationBtn) {
+    citationBtn.addEventListener("click", () => {
+      copyText(CITATION_TEXT, "Copied ICAITech 2026 citation");
+    });
+  }
+
+  /* 4. Interactive ITSS 4-Gate Inspector */
+  const gateNodes = Array.from(document.querySelectorAll(".gate-node"));
+  const gateCode = document.getElementById("gateCode");
+  const gatePill = document.getElementById("gatePill");
+  const gateHeading = document.getElementById("gateHeading");
+  const gateBody = document.getElementById("gateBody");
+  const gateIn = document.getElementById("gateIn");
+  const gateOut = document.getElementById("gateOut");
+
+  function selectGate(idx) {
+    const g = ITSS_GATES[idx];
+    if (!g) return;
+    gateNodes.forEach((n, i) => {
+      const active = i === idx;
+      n.classList.toggle("is-active", active);
+      n.setAttribute("aria-selected", String(active));
+    });
+    if (gateCode) gateCode.textContent = g.code;
+    if (gatePill) gatePill.textContent = g.pill;
+    if (gateHeading) gateHeading.textContent = g.heading;
+    if (gateBody) gateBody.textContent = g.body;
+    if (gateIn) gateIn.textContent = g.input;
+    if (gateOut) gateOut.textContent = g.output;
+  }
+
+  gateNodes.forEach((node, idx) => {
+    node.addEventListener("click", () => selectGate(idx));
+    node.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = (idx + 1) % gateNodes.length;
+        selectGate(next);
+        gateNodes[next].focus();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = (idx - 1 + gateNodes.length) % gateNodes.length;
+        selectGate(prev);
+        gateNodes[prev].focus();
+      }
+    });
+  });
+
+  /* 5. Interactive S0-S4 SVG Ablation Chart */
+  const svg = document.getElementById("ablationSvg");
+  const stageBtns = Array.from(document.querySelectorAll(".stage-btn"));
+  let activeStage = 5;
+
+  function svgEl(tag, attrs = {}, text = null) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+    if (text !== null) el.textContent = text;
+    return el;
+  }
+
+  function renderAblationChart(selectedIdx) {
+    if (!svg) return;
+    svg.replaceChildren();
+
+    const padL = 42;
+    const padR = 24;
+    const padT = 26;
+    const padB = 28;
+    const w = 520;
+    const h = 215;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const minY = 28;
+    const maxY = 78;
+
+    const xAt = (i) => padL + (i / (ABLATION_STAGES.length - 1)) * plotW;
+    const yAt = (v) => padT + ((maxY - v) / (maxY - minY)) * plotH;
+
+    // Horizontal grid lines
+    [30, 40, 50, 60, 70].forEach((tick) => {
+      const y = yAt(tick);
+      svg.appendChild(svgEl("line", {
+        x1: padL, x2: w - padR, y1: y, y2: y,
+        stroke: "rgba(241,238,232,0.08)", "stroke-width": 1,
+      }));
+      svg.appendChild(svgEl("text", {
+        x: padL - 8, y: y + 3.5, "text-anchor": "end",
+        fill: "#848a98", "font-family": "JetBrains Mono, monospace", "font-size": 9.5,
+      }, String(tick)));
     });
 
-    class Particle {
-        constructor() {
-            this.x = Math.random() * width;
-            this.y = Math.random() * height;
-            this.vx = (Math.random() - 0.5) * 0.5;
-            this.vy = (Math.random() - 0.5) * 0.5;
-            this.radius = Math.random() * 2 + 0.5;
-            this.baseAlpha = Math.random() * 0.5 + 0.1;
-            this.alpha = this.baseAlpha;
-        }
+    // Reference dashed line for published TimeLM-21 (58.80 Macro-F1)
+    const refY = yAt(58.8);
+    svg.appendChild(svgEl("line", {
+      x1: padL, x2: w - padR, y1: refY, y2: refY,
+      stroke: "rgba(241,238,232,0.28)", "stroke-width": 1, "stroke-dasharray": "4 4",
+    }));
+    svg.appendChild(svgEl("text", {
+      x: padL + 4, y: refY - 4,
+      fill: "#848a98", "font-family": "JetBrains Mono, monospace", "font-size": 8.5,
+    }, "TimeLM-21 ref (58.80 Ma)"));
 
-        update() {
-            // Mouse repulsion
-            const dx = this.x - mouse.x;
-            const dy = this.y - mouse.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
+    // Active column guide
+    const selX = xAt(selectedIdx);
+    svg.appendChild(svgEl("line", {
+      x1: selX, x2: selX, y1: padT, y2: h - padB,
+      stroke: "rgba(235,94,40,0.45)", "stroke-width": 1,
+    }));
 
-            if (dist < mouseRadius) {
-                const force = (mouseRadius - dist) / mouseRadius;
-                this.vx += (dx / dist) * force * 0.5;
-                this.vy += (dy / dist) * force * 0.5;
-            }
-
-            this.x += this.vx;
-            this.y += this.vy;
-
-            // Friction
-            this.vx *= 0.99;
-            this.vy *= 0.99;
-
-            // Bounds
-            if (this.x < 0) { this.x = 0; this.vx *= -1; }
-            if (this.x > width) { this.x = width; this.vx *= -1; }
-            if (this.y < 0) { this.y = 0; this.vy *= -1; }
-            if (this.y > height) { this.y = height; this.vy *= -1; }
-        }
-
-        draw() {
-            ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(139, 92, 246, ${this.alpha})`;
-            ctx.fill();
-        }
-    }
-
-    // Create particles
-    for (let i = 0; i < particleCount; i++) {
-        particles.push(new Particle());
-    }
-
-    function drawConnections() {
-        for (let i = 0; i < particles.length; i++) {
-            for (let j = i + 1; j < particles.length; j++) {
-                const dx = particles[i].x - particles[j].x;
-                const dy = particles[i].y - particles[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                if (dist < connectionDistance) {
-                    const alpha = (1 - dist / connectionDistance) * 0.15;
-                    ctx.beginPath();
-                    ctx.moveTo(particles[i].x, particles[i].y);
-                    ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
-                    ctx.lineWidth = 0.5;
-                    ctx.stroke();
-                }
-            }
-        }
-    }
-
-    function animate() {
-        ctx.clearRect(0, 0, width, height);
-
-        particles.forEach(p => {
-            p.update();
-            p.draw();
-        });
-
-        drawConnections();
-        requestAnimationFrame(animate);
-    }
-
-    animate();
-}
-
-/* ===== TYPING ANIMATION ===== */
-function initTypingAnimation() {
-    const element = document.getElementById('typing-text');
-    if (!element) return;
-
-    const roles = [
-        'AI Engineer',
-        'Kaggle Expert',
-        'RAG Architect',
-        'Deep Learning',
+    const series = [
+      { key: "micro", label: "Micro-F1", color: "#a8acb5", width: 1.75 },
+      { key: "macro", label: "Macro-F1", color: "#eb5e28", width: 2.6 },
+      { key: "tail", label: "Tail-7 F1", color: "#f1eee8", width: 1.6, dash: "3 2.5" },
     ];
 
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
+    series.forEach((s) => {
+      const pts = ABLATION_STAGES.map((st, i) => `${xAt(i).toFixed(1)},${yAt(st[s.key]).toFixed(1)}`).join(" ");
+      const attrs = { fill: "none", stroke: s.color, "stroke-width": s.width, points: pts };
+      if (s.dash) attrs["stroke-dasharray"] = s.dash;
+      svg.appendChild(svgEl("polyline", attrs));
 
-    function type() {
-        const currentRole = roles[roleIndex];
+      ABLATION_STAGES.forEach((st, i) => {
+        const cx = xAt(i);
+        const cy = yAt(st[s.key]);
+        const isSel = i === selectedIdx;
+        const dot = svgEl("circle", {
+          cx, cy, r: isSel ? 4.8 : 2.8,
+          fill: isSel ? s.color : "#0a0b0d",
+          stroke: s.color,
+          "stroke-width": isSel ? 2 : 1.5,
+          style: "cursor:pointer",
+        });
+        dot.addEventListener("click", () => selectStage(i));
+        svg.appendChild(dot);
 
-        if (isDeleting) {
-            element.textContent = currentRole.substring(0, charIndex - 1);
-            charIndex--;
-            typingSpeed = 50;
-        } else {
-            element.textContent = currentRole.substring(0, charIndex + 1);
-            charIndex++;
-            typingSpeed = 100;
+        if (isSel && s.key === "macro") {
+          svg.appendChild(svgEl("text", {
+            x: cx, y: cy - 9, "text-anchor": i === 5 ? "end" : "middle",
+            fill: "#ff7a45", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 500,
+          }, st.macro.toFixed(2)));
         }
+      });
+    });
 
-        if (!isDeleting && charIndex === currentRole.length) {
-            typingSpeed = 2000; // Pause at end
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            roleIndex = (roleIndex + 1) % roles.length;
-            typingSpeed = 400; // Pause before next word
-        }
+    // X-axis stage labels
+    ABLATION_STAGES.forEach((st, i) => {
+      const lbl = svgEl("text", {
+        x: xAt(i), y: h - 8, "text-anchor": "middle",
+        fill: i === selectedIdx ? "#f1eee8" : "#848a98",
+        "font-family": "JetBrains Mono, monospace",
+        "font-size": 10,
+        "font-weight": i === selectedIdx ? 500 : 400,
+        style: "cursor:pointer",
+      }, st.id);
+      lbl.addEventListener("click", () => selectStage(i));
+      svg.appendChild(lbl);
+    });
 
-        setTimeout(type, typingSpeed);
+    // Inline top-right legend
+    const legendItems = [
+      { label: "Micro", color: "#a8acb5", x: w - 196 },
+      { label: "Macro", color: "#eb5e28", x: w - 134 },
+      { label: "Tail-7", color: "#f1eee8", x: w - 72 },
+    ];
+    legendItems.forEach((item) => {
+      svg.appendChild(svgEl("rect", { x: item.x, y: 7, width: 8, height: 2.5, fill: item.color }));
+      svg.appendChild(svgEl("text", {
+        x: item.x + 12, y: 11.5,
+        fill: "#a8acb5", "font-family": "JetBrains Mono, monospace", "font-size": 9,
+      }, item.label));
+    });
+  }
+
+  function selectStage(idx) {
+    const st = ABLATION_STAGES[idx];
+    if (!st) return;
+    activeStage = idx;
+    stageBtns.forEach((btn, i) => {
+      const active = i === idx;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    const set = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    set("stageName", st.name);
+    set("stageDesc", st.desc);
+    set("stMacro", st.macro.toFixed(2));
+    set("stMicro", st.micro.toFixed(2));
+    set("stTail", st.tail.toFixed(2));
+    set("stEm", st.em);
+    set("stEce", st.ece);
+    set("stMs", st.ms);
+    const deltaEl = document.getElementById("stageDelta");
+    if (deltaEl) {
+      deltaEl.textContent = st.delta;
+      deltaEl.style.color = st.deltaNeutral ? "#848a98" : "#4ade80";
     }
+    renderAblationChart(idx);
+  }
 
-    setTimeout(type, 800);
-}
+  stageBtns.forEach((btn, idx) => {
+    btn.addEventListener("click", () => selectStage(idx));
+  });
+  selectStage(activeStage);
 
-/* ===== SCROLL PROGRESS ===== */
-function initScrollProgress() {
-    const progressBar = document.querySelector('.scroll-progress-bar');
-    if (!progressBar) return;
+  /* 6. Role track filter */
+  const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
+  const projects = Array.from(document.querySelectorAll("[data-tracks]"));
 
-    window.addEventListener('scroll', () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        progressBar.style.width = `${scrollPercent}%`;
+  filterChips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const filter = chip.getAttribute("data-filter") || "all";
+      filterChips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("is-active", active);
+        c.setAttribute("aria-selected", String(active));
+      });
+      projects.forEach((card) => {
+        const tracks = (card.getAttribute("data-tracks") || "").split(/\s+/);
+        const visible = filter === "all" || tracks.includes(filter);
+        card.classList.toggle("is-hidden", !visible);
+      });
     });
-}
+  });
 
-/* ===== NAVBAR ===== */
-function initNavbar() {
-    const navbar = document.querySelector('.navbar');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
-
-    window.addEventListener('scroll', () => {
-        // Scroll effect
-        if (window.scrollY > 50) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-
-        // Active link
-        const scrollY = window.scrollY + 200;
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
-
-            if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
+  /* 7. Scroll reveal (one-shot, accessible) */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          }
         });
-    });
-}
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-in"));
+  }
 
-/* ===== MOBILE MENU ===== */
-function initMobileMenu() {
-    const toggle = document.getElementById('nav-toggle');
-    const menu = document.getElementById('nav-menu');
-    const overlay = document.getElementById('mobile-overlay');
-    const navLinks = menu ? menu.querySelectorAll('.nav-link') : [];
+  /* 8. Nav scrollspy */
+  const navLinks = Array.from(document.querySelectorAll(".site-nav .nav-item[href^='#']"));
+  const sections = navLinks
+    .map((l) => document.querySelector(l.getAttribute("href")))
+    .filter(Boolean);
 
-    if (!toggle || !menu) return;
-
-    function closeMenu() {
-        menu.classList.remove('active');
-        toggle.classList.remove('active');
-        if (overlay) overlay.classList.remove('active');
-        document.body.classList.remove('menu-open');
-    }
-
-    function openMenu() {
-        menu.classList.add('active');
-        toggle.classList.add('active');
-        if (overlay) overlay.classList.add('active');
-        document.body.classList.add('menu-open');
-    }
-
-    toggle.addEventListener('click', () => {
-        if (menu.classList.contains('active')) {
-            closeMenu();
-        } else {
-            openMenu();
-        }
-    });
-
-    if (overlay) {
-        overlay.addEventListener('click', closeMenu);
-    }
-
-    navLinks.forEach(link => {
-        link.addEventListener('click', closeMenu);
-    });
-}
-
-/* ===== SCROLL ANIMATIONS ===== */
-function initScrollAnimations() {
-    const fadeElements = document.querySelectorAll('.fade-in');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
+  if ("IntersectionObserver" in window && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navLinks.forEach((l) => l.classList.toggle("is-active", l.getAttribute("href") === `#${id}`));
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
+      },
+      { rootMargin: "-38% 0px -54% 0px" }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
+
+  /* 9. Subtle pointer spotlight on hover-capable devices */
+  if (window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".spotlight").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        el.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      }, { passive: true });
     });
-
-    fadeElements.forEach(el => observer.observe(el));
-}
-
-/* ===== SMOOTH SCROLL ===== */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-}
-
-/* ===== STATS COUNTER ===== */
-function initStatsCounter() {
-    const stats = document.querySelectorAll('.stat-number');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
-                entry.target.classList.add('animated');
-                animateCounter(entry.target);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    stats.forEach(stat => observer.observe(stat));
-}
-
-function animateCounter(element) {
-    const target = parseInt(element.getAttribute('data-target'));
-    const duration = 2000;
-    const startTime = performance.now();
-
-    function update(currentTime) {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-
-        const current = Math.floor(target * eased);
-        element.textContent = current.toLocaleString();
-
-        if (progress < 1) {
-            requestAnimationFrame(update);
-        } else {
-            element.textContent = target.toLocaleString();
-        }
-    }
-
-    requestAnimationFrame(update);
-}
-
-/* ===== SKILL BARS ===== */
-function initSkillBars() {
-    const skillBars = document.querySelectorAll('.skill-progress');
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progress = entry.target.style.getPropertyValue('--progress');
-                entry.target.style.width = progress;
-            }
-        });
-    }, { threshold: 0.5 });
-
-    skillBars.forEach(bar => {
-        bar.style.width = '0';
-        observer.observe(bar);
-    });
-}
-
-/* ===== 3D TILT EFFECT ===== */
-function init3DTilt() {
-    const tiltElements = document.querySelectorAll('[data-tilt]');
-
-    tiltElements.forEach(el => {
-        el.addEventListener('mousemove', (e) => {
-            const rect = el.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = ((y - centerY) / centerY) * -5;
-            const rotateY = ((x - centerX) / centerX) * 5;
-
-            el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-            el.style.transition = 'transform 0.1s ease-out';
-        });
-
-        el.addEventListener('mouseleave', () => {
-            el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)';
-            el.style.transition = 'transform 0.4s ease-out';
-        });
-    });
-}
-
-/* ===== DYNAMIC YEAR ===== */
-function initDynamicYear() {
-    const yearSpan = document.getElementById('year');
-    if (yearSpan) {
-        yearSpan.textContent = new Date().getFullYear();
-    }
-}
-
-/* ===== CONSOLE EASTER EGG ===== */
-console.log(`
-%c
-   ███╗   ██╗ ██████╗ ███████╗
-   ████╗  ██║██╔═══██╗██╔════╝
-   ██╔██╗ ██║██║   ██║███████╗
-   ██║╚██╗██║██║   ██║╚════██║
-   ██║ ╚████║╚██████╔╝███████║
-   ╚═╝  ╚═══╝ ╚═════╝ ╚══════╝
-
-%cHey there! 👋
-Looking for an AI Engineer?
-Let's build something amazing together.
-📧 dzson231@gmail.com
-`,
-    'color: #8b5cf6; font-family: monospace;',
-    'color: #a0a0b0; font-size: 14px;'
-);
+  }
+})();

@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#6366f1"/>
-      <stop offset="50%" style="stop-color:#8b5cf6"/>
-      <stop offset="100%" style="stop-color:#a855f7"/>
-    </linearGradient>
-  </defs>
-  <rect width="100" height="100" rx="20" fill="#0a0a0f"/>
-  <text x="50" y="68" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="url(#grad)" text-anchor="middle">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nguyen Van Son monogram">
+  <rect width="64" height="64" rx="10" fill="#0a0b0d"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="8" fill="none" stroke="#f1eee8" stroke-opacity="0.18" stroke-width="1.5"/>
+  <path d="M16 46V18h5.2l14.6 19.3V18H41v28h-5L21.2 26.4V46H16Z" fill="#f1eee8"/>
+  <circle cx="48.5" cy="42.5" r="4" fill="#eb5e28"/>
 </svg>
