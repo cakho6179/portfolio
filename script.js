@@ -734,7 +734,6 @@
   /* 9. Scroll progress hairline & optical plate parallax (RAF throttled) */
   const rootStyle = document.documentElement.style;
   const heroEl = document.getElementById("hero");
-  const plateImg = document.querySelector(".plate-media img");
   let scrollRaf = 0;
 
   function updateScrollEffects() {
@@ -744,17 +743,8 @@
     const ratio = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
     rootStyle.setProperty("--scroll-progress", ratio.toFixed(4));
 
-    if (!reducedMotion) {
-      if (heroEl && window.scrollY < heroEl.offsetHeight + 200) {
-        rootStyle.setProperty("--hero-parallax", `${(window.scrollY * 0.14).toFixed(1)}px`);
-      }
-      if (plateImg) {
-        const rect = plateImg.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) {
-          const centerNorm = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
-          plateImg.style.setProperty("--plate-y", `${(-centerNorm * 22).toFixed(1)}px`);
-        }
-      }
+    if (!reducedMotion && heroEl && window.scrollY < heroEl.offsetHeight + 200) {
+      rootStyle.setProperty("--hero-parallax", `${(window.scrollY * 0.14).toFixed(1)}px`);
     }
   }
 
