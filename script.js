@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Nguyen Van Son — Portfolio Interactions (Vanilla ES6, zero dependencies)
+   Nguyen Van Son — Portfolio Motion & Instrument Engine (Vanilla ES6)
    Metrics synced with 06_CAREER_ASSETS/cv-hub/knowledge-base/ &
    D:\VSF\tweet_topic_benchmark\results\datafirst_full_report_data.json
    ========================================================================== */
@@ -8,6 +8,8 @@
   "use strict";
 
   document.documentElement.classList.add("js-ready");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   const ITSS_GATES = [
     {
@@ -245,11 +247,13 @@
     });
   }
 
-  /* 4. Interactive 4-Stage Inspectors (ITSS & ViBioMIR, strictly scoped) */
-  function bindStageInspector(containerId, items, ids) {
+  /* 4. Interactive 4-Stage Inspectors (ITSS & ViBioMIR, instant DOM + subtle auto-tour) */
+  function bindStageInspector(containerId, items, ids, detailId, hintId, manualHint) {
     const container = document.getElementById(containerId);
     if (!container) return;
     const nodes = Array.from(container.querySelectorAll(".gate-node"));
+    const detailEl = document.getElementById(detailId);
+    const hintEl = document.getElementById(hintId);
     const els = {
       code: document.getElementById(ids.code),
       pill: document.getElementById(ids.pill),
@@ -259,9 +263,15 @@
       output: document.getElementById(ids.output),
     };
 
-    function select(idx) {
+    let currentIdx = 0;
+    let userTookControl = false;
+    let tourTimer = null;
+    let switchTimer = null;
+
+    function select(idx, fromAuto = false) {
       const g = items[idx];
       if (!g) return;
+      currentIdx = idx;
       nodes.forEach((n, i) => {
         const active = i === idx;
         n.classList.toggle("is-active", active);
@@ -273,48 +283,111 @@
       if (els.body) els.body.textContent = g.body;
       if (els.input) els.input.textContent = g.input;
       if (els.output) els.output.textContent = g.output;
+
+      if (detailEl && !reducedMotion) {
+        detailEl.classList.add("is-switching");
+        window.clearTimeout(switchTimer);
+        switchTimer = window.setTimeout(() => detailEl.classList.remove("is-switching"), 140);
+      }
+
+      if (!fromAuto) {
+        stopTourForever();
+      }
+    }
+
+    function stopTourForever() {
+      if (userTookControl) return;
+      userTookControl = true;
+      window.clearInterval(tourTimer);
+      tourTimer = null;
+      if (hintEl && manualHint) hintEl.textContent = manualHint;
     }
 
     nodes.forEach((node, idx) => {
-      node.addEventListener("click", () => select(idx));
+      node.addEventListener("click", () => select(idx, false));
       node.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight" || e.key === "ArrowDown") {
           e.preventDefault();
           const next = (idx + 1) % nodes.length;
-          select(next);
+          select(next, false);
           nodes[next].focus();
         } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
           e.preventDefault();
           const prev = (idx - 1 + nodes.length) % nodes.length;
-          select(prev);
+          select(prev, false);
           nodes[prev].focus();
         }
       });
     });
+
+    const workbench = container.closest(".workbench");
+    if (workbench) {
+      workbench.addEventListener("pointerenter", () => {
+        window.clearInterval(tourTimer);
+        tourTimer = null;
+      });
+      if ("IntersectionObserver" in window && !reducedMotion) {
+        const wbObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (userTookControl) return;
+              if (entry.isIntersecting && !tourTimer) {
+                tourTimer = window.setInterval(() => {
+                  if (!userTookControl) {
+                    select((currentIdx + 1) % items.length, true);
+                  }
+                }, 4200);
+              } else if (!entry.isIntersecting && tourTimer) {
+                window.clearInterval(tourTimer);
+                tourTimer = null;
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+        wbObserver.observe(workbench);
+      }
+    }
   }
 
-  bindStageInspector("itssGates", ITSS_GATES, {
-    code: "gateCode",
-    pill: "gatePill",
-    heading: "gateHeading",
-    body: "gateBody",
-    input: "gateIn",
-    output: "gateOut",
-  });
+  bindStageInspector(
+    "itssGates",
+    ITSS_GATES,
+    {
+      code: "gateCode",
+      pill: "gatePill",
+      heading: "gateHeading",
+      body: "gateBody",
+      input: "gateIn",
+      output: "gateOut",
+    },
+    "gateDetail",
+    "itssHint",
+    "SELECT GATE"
+  );
 
-  bindStageInspector("vibiomirGates", VIBIOMIR_STAGES, {
-    code: "vGateCode",
-    pill: "vGatePill",
-    heading: "vGateHeading",
-    body: "vGateBody",
-    input: "vGateIn",
-    output: "vGateOut",
-  });
+  bindStageInspector(
+    "vibiomirGates",
+    VIBIOMIR_STAGES,
+    {
+      code: "vGateCode",
+      pill: "vGatePill",
+      heading: "vGateHeading",
+      body: "vGateBody",
+      input: "vGateIn",
+      output: "vGateOut",
+    },
+    "vStageDetail",
+    "vibiomirHint",
+    "SELECT STAGE"
+  );
 
-  /* 5. Interactive S0-S4 SVG Ablation Chart */
+  /* 5. Interactive S0-S4 Animated SVG Ablation Chart */
   const svg = document.getElementById("ablationSvg");
   const stageBtns = Array.from(document.querySelectorAll(".stage-btn"));
   let activeStage = 5;
+  let chartShouldDraw = false;
+  let chartDrawnOnce = false;
 
   function svgEl(tag, attrs = {}, text = null) {
     const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -323,13 +396,13 @@
     return el;
   }
 
-  function renderAblationChart(selectedIdx) {
+  function renderAblationChart(selectedIdx, animateDraw = false) {
     if (!svg) return;
     svg.replaceChildren();
 
     const padL = 42;
     const padR = 24;
-    const padT = 26;
+    const padT = 28;
     const padB = 28;
     const w = 520;
     const h = 215;
@@ -378,34 +451,73 @@
       { key: "tail", label: "Tail-7 F1", color: "#f1eee8", width: 1.6, dash: "3 2.5" },
     ];
 
-    series.forEach((s) => {
+    series.forEach((s, sIdx) => {
       const pts = ABLATION_STAGES.map((st, i) => `${xAt(i).toFixed(1)},${yAt(st[s.key]).toFixed(1)}`).join(" ");
       const attrs = { fill: "none", stroke: s.color, "stroke-width": s.width, points: pts };
       if (s.dash) attrs["stroke-dasharray"] = s.dash;
-      svg.appendChild(svgEl("polyline", attrs));
+      const poly = svgEl("polyline", attrs);
+      svg.appendChild(poly);
+
+      if (animateDraw && !reducedMotion && !s.dash && typeof poly.getTotalLength === "function") {
+        const len = poly.getTotalLength();
+        poly.style.strokeDasharray = `${len}`;
+        poly.style.strokeDashoffset = `${len}`;
+        poly.style.transition = `stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1) ${sIdx * 0.12}s`;
+        window.requestAnimationFrame(() => {
+          poly.style.strokeDashoffset = "0";
+        });
+      }
 
       ABLATION_STAGES.forEach((st, i) => {
         const cx = xAt(i);
         const cy = yAt(st[s.key]);
         const isSel = i === selectedIdx;
+
+        if (isSel && s.key === "macro" && !reducedMotion) {
+          svg.appendChild(svgEl("circle", {
+            cx, cy, r: 5,
+            fill: "none",
+            stroke: "#ff7a45",
+            "stroke-width": 1.4,
+            class: "svg-pulse-ring",
+          }));
+        }
+
         const dot = svgEl("circle", {
-          cx, cy, r: isSel ? 4.8 : 2.8,
+          cx, cy, r: isSel ? 4.8 : 3.0,
           fill: isSel ? s.color : "#0a0b0d",
           stroke: s.color,
           "stroke-width": isSel ? 2 : 1.5,
           style: "cursor:pointer",
         });
         dot.addEventListener("click", () => selectStage(i));
+        dot.addEventListener("pointerenter", () => {
+          if (i !== activeStage) selectStage(i);
+        });
         svg.appendChild(dot);
-
-        if (isSel && s.key === "macro") {
-          svg.appendChild(svgEl("text", {
-            x: cx, y: cy - 9, "text-anchor": i === 5 ? "end" : "middle",
-            fill: "#ff7a45", "font-family": "JetBrains Mono, monospace", "font-size": 10, "font-weight": 500,
-          }, st.macro.toFixed(2)));
-        }
       });
     });
+
+    // Interactive HUD badge directly on selected Macro vertex
+    const activeSt = ABLATION_STAGES[selectedIdx];
+    const hx = xAt(selectedIdx);
+    const hy = yAt(activeSt.macro);
+    const badgeW = 104;
+    const badgeH = 20;
+    const bx = Math.min(Math.max(hx - badgeW / 2, padL), w - padR - badgeW);
+    const by = Math.max(4, hy - 30);
+    const hud = svgEl("g", { class: "svg-hud" });
+    hud.appendChild(svgEl("rect", {
+      x: bx, y: by, width: badgeW, height: badgeH, rx: 2,
+      fill: "rgba(16, 18, 22, 0.94)",
+      stroke: "rgba(235, 94, 40, 0.55)",
+      "stroke-width": 1,
+    }));
+    hud.appendChild(svgEl("text", {
+      x: bx + badgeW / 2, y: by + 13.5, "text-anchor": "middle",
+      fill: "#f1eee8", "font-family": "JetBrains Mono, monospace", "font-size": 9.2, "font-weight": 500,
+    }, `${activeSt.id} · Ma ${activeSt.macro.toFixed(2)}`));
+    svg.appendChild(hud);
 
     // X-axis stage labels
     ABLATION_STAGES.forEach((st, i) => {
@@ -436,7 +548,7 @@
     });
   }
 
-  function selectStage(idx) {
+  function selectStage(idx, animateDraw = false) {
     const st = ABLATION_STAGES[idx];
     if (!st) return;
     activeStage = idx;
@@ -462,15 +574,32 @@
       deltaEl.textContent = st.delta;
       deltaEl.style.color = st.deltaNeutral ? "#848a98" : "#4ade80";
     }
-    renderAblationChart(idx);
+    renderAblationChart(idx, animateDraw);
   }
 
   stageBtns.forEach((btn, idx) => {
-    btn.addEventListener("click", () => selectStage(idx));
+    btn.addEventListener("click", () => selectStage(idx, false));
   });
-  selectStage(activeStage);
+  selectStage(activeStage, false);
 
-  /* 6. Role track filter */
+  if (svg && "IntersectionObserver" in window && !reducedMotion) {
+    const chartObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !chartDrawnOnce) {
+            chartDrawnOnce = true;
+            chartShouldDraw = true;
+            renderAblationChart(activeStage, chartShouldDraw);
+            chartObs.disconnect();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    chartObs.observe(svg);
+  }
+
+  /* 6. Role track filter with clean re-entry animation */
   const filterChips = Array.from(document.querySelectorAll(".filter-chip"));
   const projects = Array.from(document.querySelectorAll("[data-tracks]"));
 
@@ -486,23 +615,96 @@
         const tracks = (card.getAttribute("data-tracks") || "").split(/\s+/);
         const visible = filter === "all" || tracks.includes(filter);
         card.classList.toggle("is-hidden", !visible);
+        if (visible && !reducedMotion) {
+          card.classList.remove("is-filtering-in");
+          void card.offsetWidth;
+          card.classList.add("is-filtering-in");
+        }
       });
     });
   });
 
-  /* 7. Scroll reveal (one-shot, accessible) */
+  /* 7. Scroll reveal, count-up KPIs & subtle band-index decode */
+  function animateCounter(el) {
+    const rawTarget = parseFloat(el.getAttribute("data-count") || "0");
+    const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    const prefix = el.getAttribute("data-prefix") || "";
+    const suffix = el.getAttribute("data-suffix") || "";
+    const finalText = el.textContent;
+    if (reducedMotion || Number.isNaN(rawTarget)) return;
+
+    const duration = 880;
+    const start = performance.now();
+    const useComma = rawTarget >= 1000 && decimals === 0;
+
+    function tick(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = rawTarget * eased;
+      let body;
+      if (useComma) {
+        body = Math.round(val).toLocaleString("en-US");
+      } else {
+        body = val.toFixed(decimals);
+      }
+      el.textContent = `${prefix}${body}${suffix}`;
+      if (t < 1) {
+        window.requestAnimationFrame(tick);
+      } else {
+        el.textContent = finalText;
+      }
+    }
+    window.requestAnimationFrame(tick);
+  }
+
+  function decodeBandIndex(el) {
+    if (reducedMotion || el.dataset.decoded) return;
+    el.dataset.decoded = "1";
+    const original = el.textContent;
+    const glyphs = "0123456789ABCDEF/·";
+    const start = performance.now();
+    const dur = 260;
+
+    function frame(now) {
+      const p = Math.min((now - start) / dur, 1);
+      const locked = Math.floor(p * original.length);
+      let out = "";
+      for (let i = 0; i < original.length; i++) {
+        const ch = original[i];
+        if (i < locked || ch === " " || ch === "/") {
+          out += ch;
+        } else {
+          out += glyphs[(i + Math.floor(now / 36)) % glyphs.length];
+        }
+      }
+      el.textContent = out;
+      if (p < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        el.textContent = original;
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+
   const reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window && !reducedMotion) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          entry.target.querySelectorAll("[data-count]").forEach((el) => {
+            if (!el.dataset.counted) {
+              el.dataset.counted = "1";
+              animateCounter(el);
+            }
+          });
+          entry.target.querySelectorAll(".band-index").forEach(decodeBandIndex);
+          io.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
     );
     reveals.forEach((el) => io.observe(el));
   } else {
@@ -529,14 +731,266 @@
     sections.forEach((s) => spy.observe(s));
   }
 
-  /* 9. Subtle pointer spotlight on hover-capable devices */
-  if (window.matchMedia("(hover: hover)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* 9. Scroll progress hairline & optical plate parallax (RAF throttled) */
+  const rootStyle = document.documentElement.style;
+  const heroEl = document.getElementById("hero");
+  const plateImg = document.querySelector(".plate-media img");
+  let scrollRaf = 0;
+
+  function updateScrollEffects() {
+    scrollRaf = 0;
+    const doc = document.documentElement;
+    const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 1);
+    const ratio = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    rootStyle.setProperty("--scroll-progress", ratio.toFixed(4));
+
+    if (!reducedMotion) {
+      if (heroEl && window.scrollY < heroEl.offsetHeight + 200) {
+        rootStyle.setProperty("--hero-parallax", `${(window.scrollY * 0.14).toFixed(1)}px`);
+      }
+      if (plateImg) {
+        const rect = plateImg.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          const centerNorm = (rect.top + rect.height / 2 - window.innerHeight / 2) / window.innerHeight;
+          plateImg.style.setProperty("--plate-y", `${(-centerNorm * 22).toFixed(1)}px`);
+        }
+      }
+    }
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollRaf) {
+        scrollRaf = window.requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollEffects();
+
+  /* 10. Hero Interactive Calibration Constellation Canvas */
+  const heroCanvas = document.getElementById("heroCanvas");
+  if (heroCanvas && heroEl && !reducedMotion) {
+    const ctx = heroCanvas.getContext("2d");
+    if (ctx) {
+      let cw = 0;
+      let ch = 0;
+      let dpr = 1;
+      let heroVisible = true;
+      let rafId = 0;
+      let pointer = { x: -9999, y: -9999, active: false };
+      let nodes = [];
+      let pulseTime = 0;
+
+      function seedNodes() {
+        const count = cw < 700 ? 22 : 42;
+        nodes = Array.from({ length: count }, (_, i) => {
+          const isAccent = i % 5 === 0;
+          return {
+            x: (0.18 + Math.random() * 0.8) * cw,
+            y: (0.08 + Math.random() * 0.84) * ch,
+            vx: (Math.random() - 0.5) * 0.24,
+            vy: (Math.random() - 0.5) * 0.2,
+            r: isAccent ? 2.1 : 1.35,
+            accent: isAccent,
+          };
+        });
+      }
+
+      function resizeCanvas() {
+        const rect = heroEl.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        cw = Math.max(rect.width, 1);
+        ch = Math.max(rect.height, 1);
+        heroCanvas.width = Math.round(cw * dpr);
+        heroCanvas.height = Math.round(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (!nodes.length) seedNodes();
+      }
+
+      function drawFrame(ts) {
+        if (!heroVisible) {
+          rafId = 0;
+          return;
+        }
+        ctx.clearRect(0, 0, cw, ch);
+        pulseTime = ts * 0.001;
+
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+
+          if (n.x < cw * 0.06 || n.x > cw * 0.98) n.vx *= -1;
+          if (n.y < ch * 0.05 || n.y > ch * 0.95) n.vy *= -1;
+
+          if (pointer.active) {
+            const dx = pointer.x - n.x;
+            const dy = pointer.y - n.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 175 && dist > 1) {
+              const force = (1 - dist / 175) * 0.35;
+              n.x += (dx / dist) * force;
+              n.y += (dy / dist) * force;
+            }
+          }
+        }
+
+        // Subtle calibration links
+        const maxDist = cw < 700 ? 115 : 155;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist > maxDist) continue;
+            const alpha = (1 - dist / maxDist) * (a.accent || b.accent ? 0.24 : 0.11);
+            ctx.strokeStyle = a.accent || b.accent
+              ? `rgba(235, 94, 40, ${alpha.toFixed(3)})`
+              : `rgba(241, 238, 232, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = a.accent || b.accent ? 1 : 0.7;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+
+            // Traveling calibration pulse along primary edges
+            if (a.accent && j % 3 === 0) {
+              const p = (pulseTime * 0.38 + i * 0.19) % 1;
+              const px = a.x + (b.x - a.x) * p;
+              const py = a.y + (b.y - a.y) * p;
+              ctx.fillStyle = `rgba(255, 122, 69, ${(alpha * 2.4).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(px, py, 1.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // Pointer tether
+          if (pointer.active) {
+            const pd = Math.hypot(pointer.x - a.x, pointer.y - a.y);
+            if (pd < 185) {
+              const pa = (1 - pd / 185) * 0.36;
+              ctx.strokeStyle = `rgba(255, 122, 69, ${pa.toFixed(3)})`;
+              ctx.lineWidth = 0.9;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(pointer.x, pointer.y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Crisp vertices + occasional reticle crosshairs
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          ctx.fillStyle = n.accent ? "rgba(235, 94, 40, 0.82)" : "rgba(241, 238, 232, 0.48)";
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (n.accent) {
+            ctx.strokeStyle = "rgba(235, 94, 40, 0.3)";
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(n.x - 5.5, n.y);
+            ctx.lineTo(n.x + 5.5, n.y);
+            ctx.moveTo(n.x, n.y - 5.5);
+            ctx.lineTo(n.x, n.y + 5.5);
+            ctx.stroke();
+          }
+        }
+
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+
+      function startCanvas() {
+        if (!rafId && heroVisible) {
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+      }
+
+      if (canHover) {
+        heroEl.addEventListener("pointermove", (e) => {
+          const rect = heroEl.getBoundingClientRect();
+          pointer.x = e.clientX - rect.left;
+          pointer.y = e.clientY - rect.top;
+          pointer.active = true;
+          const nx = (pointer.x / rect.width - 0.5).toFixed(3);
+          const ny = (pointer.y / rect.height - 0.5).toFixed(3);
+          heroEl.style.setProperty("--px", nx);
+          heroEl.style.setProperty("--py", ny);
+        }, { passive: true });
+        heroEl.addEventListener("pointerleave", () => {
+          pointer.active = false;
+          heroEl.style.setProperty("--px", "0");
+          heroEl.style.setProperty("--py", "0");
+        });
+      }
+
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+      resizeCanvas();
+
+      if ("IntersectionObserver" in window) {
+        const heroObs = new IntersectionObserver(
+          (entries) => {
+            heroVisible = entries[0].isIntersecting;
+            if (heroVisible) startCanvas();
+          },
+          { threshold: 0.02 }
+        );
+        heroObs.observe(heroEl);
+      } else {
+        startCanvas();
+      }
+    }
+  }
+
+  /* 11. Desktop Spotlight Border Sheen, 3D Micro-Tilt & Magnetic CTAs */
+  if (canHover && !reducedMotion) {
     document.querySelectorAll(".spotlight").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        el.style.setProperty("--my", `${e.clientY - rect.top}px`);
-      }, { passive: true });
+      const canTilt = el.hasAttribute("data-tilt");
+      el.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          el.style.setProperty("--mx", `${x}px`);
+          el.style.setProperty("--my", `${y}px`);
+          if (canTilt) {
+            const rx = ((0.5 - y / rect.height) * 3.4).toFixed(2);
+            const ry = ((x / rect.width - 0.5) * 3.4).toFixed(2);
+            el.style.setProperty("--rx", `${rx}deg`);
+            el.style.setProperty("--ry", `${ry}deg`);
+            el.classList.add("is-tilted");
+          }
+        },
+        { passive: true }
+      );
+      if (canTilt) {
+        el.addEventListener("pointerleave", () => {
+          el.classList.remove("is-tilted");
+          el.style.setProperty("--rx", "0deg");
+          el.style.setProperty("--ry", "0deg");
+        });
+      }
+    });
+
+    document.querySelectorAll("[data-magnetic]").forEach((btn) => {
+      btn.addEventListener(
+        "pointermove",
+        (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = Math.max(-6, Math.min(6, (e.clientX - (rect.left + rect.width / 2)) * 0.22));
+          const dy = Math.max(-5, Math.min(5, (e.clientY - (rect.top + rect.height / 2)) * 0.22));
+          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        },
+        { passive: true }
+      );
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
     });
   }
 })();

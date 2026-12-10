@@ -16,6 +16,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" type="image/webp" href="assets/img/hero-field.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -36,7 +37,7 @@
         <a href="#systems" class="nav-item"><span>02</span>Systems</a>
         <a href="#achievements" class="nav-item"><span>03</span>Achievements</a>
         <a href="#stack" class="nav-item"><span>04</span>Stack</a>
-        <a href="#contact" class="nav-item nav-cta">Contact</a>
+        <a href="#contact" class="nav-item nav-cta" data-magnetic>Contact</a>
       </nav>
 
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
@@ -45,6 +46,7 @@
       </button>
     </div>
   </header>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <nav class="drawer-nav" aria-label="Mobile navigation">
@@ -65,7 +67,15 @@
 
   <main id="main">
     <!-- ==================== HERO ==================== -->
-    <section class="hero">
+    <section class="hero" id="hero">
+      <div class="hero-backdrop" aria-hidden="true">
+        <picture class="hero-art">
+          <source srcset="assets/img/hero-field.webp" type="image/webp">
+          <img src="assets/img/hero-field.jpg" alt="" width="1344" height="756" decoding="async" fetchpriority="high">
+        </picture>
+        <div class="hero-scrim"></div>
+        <canvas id="heroCanvas" class="hero-canvas"></canvas>
+      </div>
       <div class="shell">
         <div class="hero-rail">
           <div class="status-pill">
@@ -83,21 +93,21 @@
           <div class="hero-primary">
             <p class="eyebrow">NGUYEN VAN SON &middot; AI ENGINEER &amp; ML RESEARCHER</p>
             <h1 class="hero-title">
-              Systems that<br>
-              <em>calibrate</em>, reason<br>
-              &amp; ship<span class="accent-mark">.</span>
+              <span class="hero-line"><span>Systems that</span></span>
+              <span class="hero-line"><span><em>calibrate</em>, reason</span></span>
+              <span class="hero-line"><span>&amp; ship<span class="accent-mark">.</span></span></span>
             </h1>
             <p class="hero-lead">
               AI Engineering undergraduate at FPT University, <strong>ICAITech 2026 Oral</strong> author, <strong>Road to AI 2026 (AI Guru) Top 10</strong>, and <strong>Kaggle 2&times; Expert (Top 1%)</strong> with two NeurIPS 2025 medals. I build million-scale multilingual IR, calibrated LLM agents, clinical time-series ML, and audited NLP/OCR systems.
             </p>
             <div class="hero-actions">
-              <a href="#systems" class="btn btn-primary">
+              <a href="#systems" class="btn btn-primary" data-magnetic>
                 <span>Inspect Systems</span>
                 <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4"/>
                 </svg>
               </a>
-              <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
+              <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" data-magnetic target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
               <button type="button" class="btn btn-link copy-email-btn" data-email="dzson231@gmail.com">
                 <span>dzson231@gmail.com</span>
                 <span class="copy-tag">Copy</span>
@@ -105,10 +115,10 @@
             </div>
           </div>
 
-          <aside class="hero-ledger" aria-label="Verified credentials dossier">
+          <aside class="hero-ledger spotlight" data-tilt aria-label="Verified credentials dossier">
             <div class="ledger-head">
               <span>DOSSIER // VERIFIED</span>
-              <span>SYNC 2026.12</span>
+              <span class="ledger-live">SYNC 2026.12</span>
             </div>
             <dl class="ledger-rows">
               <div class="ledger-row">
@@ -166,6 +176,36 @@
       </div>
     </section>
 
+    <!-- ==================== TELEMETRY MARQUEE ==================== -->
+    <div class="telemetry-ribbon" aria-label="Verified system highlights">
+      <div class="telemetry-track">
+        <div class="telemetry-group">
+          <span><b>ICAITech &rsquo;26</b> Oral Acceptance</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>1,192,673</b> VI/ZH/EN Docs Crawled</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ONNX FP32</b> Lossless CPU Serving</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>VAMIM &rsquo;26</b> Top 20</span><span class="telemetry-sep">&#9670;</span>
+        </div>
+        <div class="telemetry-group" aria-hidden="true">
+          <span><b>ICAITech &rsquo;26</b> Oral Acceptance</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>1,192,673</b> VI/ZH/EN Docs Crawled</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ONNX FP32</b> Lossless CPU Serving</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>VAMIM &rsquo;26</b> Top 20</span><span class="telemetry-sep">&#9670;</span>
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== 01 / PUBLICATION ==================== -->
     <section class="band" id="publication">
       <div class="shell">
@@ -192,11 +232,11 @@
             </p>
             <div class="metric-strip">
               <div class="metric-cell">
-                <span class="metric-num">58,124</span>
+                <span class="metric-num" data-count="58124" data-decimals="0">58,124</span>
                 <span class="metric-label">NHAMCS Records (2018&ndash;2022)</span>
               </div>
               <div class="metric-cell">
-                <span class="metric-num">640</span>
+                <span class="metric-num" data-count="640" data-decimals="0">640</span>
                 <span class="metric-label">Features from 49 Raw Vars</span>
               </div>
               <div class="metric-cell">
@@ -243,19 +283,19 @@
             </p>
             <div class="kpi-grid">
               <div>
-                <span class="kpi-val">100%</span>
+                <span class="kpi-val" data-count="100" data-decimals="0" data-suffix="%">100%</span>
                 <span class="kpi-lbl">P1 Incident Recall</span>
               </div>
               <div>
-                <span class="kpi-val">98.3%</span>
+                <span class="kpi-val" data-count="98.3" data-decimals="1" data-suffix="%">98.3%</span>
                 <span class="kpi-lbl">Routing Accuracy</span>
               </div>
               <div>
-                <span class="kpi-val">34.5 ms</span>
+                <span class="kpi-val" data-count="34.5" data-decimals="1" data-suffix=" ms">34.5 ms</span>
                 <span class="kpi-lbl">Mean Latency</span>
               </div>
               <div>
-                <span class="kpi-val">75%</span>
+                <span class="kpi-val" data-count="75" data-decimals="0" data-suffix="%">75%</span>
                 <span class="kpi-lbl">Held-Out SOP Hit</span>
               </div>
             </div>
@@ -274,7 +314,7 @@
           <div class="workbench" aria-label="Interactive ITSS 4-gate pipeline explorer">
             <div class="workbench-bar">
               <span>PIPELINE INSPECTOR // MULTI-GATE LANGGRAPH</span>
-              <span class="wb-hint">SELECT GATE</span>
+              <span class="wb-hint" id="itssHint">AUTO TOUR &middot; SELECT GATE</span>
             </div>
             <div class="gate-track" id="itssGates" role="tablist" aria-label="ITSS decision gates">
               <button type="button" class="gate-node is-active" data-gate="0" role="tab" aria-selected="true">
@@ -325,7 +365,7 @@
           <div class="workbench" aria-label="Interactive ViBioMIR 4-stage retrieval pipeline explorer">
             <div class="workbench-bar">
               <span>IR PIPELINE INSPECTOR // OPEN-WEIGHTS &le;15B</span>
-              <span class="wb-hint">SELECT STAGE</span>
+              <span class="wb-hint" id="vibiomirHint">AUTO TOUR &middot; SELECT STAGE</span>
             </div>
             <div class="gate-track" id="vibiomirGates" role="tablist" aria-label="ViBioMIR pipeline stages">
               <button type="button" class="gate-node is-active" data-vstage="0" role="tab" aria-selected="true">
@@ -383,15 +423,15 @@
             </p>
             <div class="kpi-grid">
               <div>
-                <span class="kpi-val">1.19M</span>
+                <span class="kpi-val" data-count="1.19" data-decimals="2" data-suffix="M">1.19M</span>
                 <span class="kpi-lbl">VI/ZH/EN Docs</span>
               </div>
               <div>
-                <span class="kpi-val">+20.4</span>
+                <span class="kpi-val" data-count="20.4" data-decimals="1" data-prefix="+">+20.4</span>
                 <span class="kpi-lbl">Recall@5K Gain</span>
               </div>
               <div>
-                <span class="kpi-val">0.3374</span>
+                <span class="kpi-val" data-count="0.3374" data-decimals="4">0.3374</span>
                 <span class="kpi-lbl">Private FINAL F2</span>
               </div>
               <div>
@@ -429,15 +469,15 @@
             </p>
             <div class="kpi-grid kpi-grid-3">
               <div>
-                <span class="kpi-val">+9.16</span>
+                <span class="kpi-val" data-count="9.16" data-decimals="2" data-prefix="+">+9.16</span>
                 <span class="kpi-lbl">5-Seed Ma-F1 Gain</span>
               </div>
               <div>
-                <span class="kpi-val">59.66</span>
+                <span class="kpi-val" data-count="59.66" data-decimals="2">59.66</span>
                 <span class="kpi-lbl">5-Seed Ensemble</span>
               </div>
               <div>
-                <span class="kpi-val">&minus;33.5%</span>
+                <span class="kpi-val" data-count="33.5" data-decimals="1" data-prefix="&#8722;" data-suffix="%">&minus;33.5%</span>
                 <span class="kpi-lbl">5-Seed Mean ECE</span>
               </div>
             </div>
@@ -496,7 +536,7 @@
 
         <!-- SECONDARY COMPACT SYSTEMS GRID -->
         <div class="sub-grid">
-          <article class="sub-card spotlight reveal" data-tracks="ml backend">
+          <article class="sub-card spotlight reveal" data-tilt data-tracks="ml backend">
             <div class="case-meta">
               <span class="case-id">PRJ &mdash; 04</span>
               <span class="tag tag-accent">VAMIM &rsquo;26 &middot; TOP 20</span>
@@ -507,9 +547,9 @@
               Team clinical forecasting prototype (VAMIM 2026 Track 3). Blind cross-hospital evaluation on untouched <strong>Hospital B (20K patients, 761,995h, PhysioNet 2019)</strong> at <strong>92.4% ward missingness</strong>: LightGBM + PyTorch causal GRU (MC-Dropout) with Split Conformal 90% bands, CKD-EPI eGFR/KDIGO safety checks, and offline FastAPI UI.
             </p>
             <div class="sub-metrics">
-              <div><strong>0.7649</strong><span>Blind AUROC</span></div>
-              <div><strong>0.2620</strong><span>Utility (vs 0.044)</span></div>
-              <div><strong>37.0h</strong><span>Median Lead</span></div>
+              <div><strong data-count="0.7649" data-decimals="4">0.7649</strong><span>Blind AUROC</span></div>
+              <div><strong data-count="0.2620" data-decimals="4">0.2620</strong><span>Utility (vs 0.044)</span></div>
+              <div><strong data-count="37.0" data-decimals="1" data-suffix="h">37.0h</strong><span>Median Lead</span></div>
             </div>
             <div class="case-footer">
               <ul class="tech-list">
@@ -522,7 +562,7 @@
             </div>
           </article>
 
-          <article class="sub-card spotlight reveal" data-tracks="vision ml">
+          <article class="sub-card spotlight reveal" data-tilt data-tracks="vision ml">
             <div class="case-meta">
               <span class="case-id">PRJ &mdash; 05</span>
               <span class="tag">VISION / OCR</span>
@@ -533,9 +573,9 @@
               Segmentation-free, variable-length Vietnamese line OCR using PyTorch CRNN (ResNet34 + BiLSTM) with CTC loss. Trained on <strong>~59K Viet-Handwriting-OCR-v2</strong> images using aspect-ratio-grouped batching to minimize padding waste, deployed with a Gradio inference interface.
             </p>
             <div class="sub-metrics">
-              <div><strong>4.70%</strong><span>Val CER</span></div>
-              <div><strong>14.37%</strong><span>Val WER</span></div>
-              <div><strong>82.35%</strong><span>Diacritic F1</span></div>
+              <div><strong data-count="4.70" data-decimals="2" data-suffix="%">4.70%</strong><span>Val CER</span></div>
+              <div><strong data-count="14.37" data-decimals="2" data-suffix="%">14.37%</strong><span>Val WER</span></div>
+              <div><strong data-count="82.35" data-decimals="2" data-suffix="%">82.35%</strong><span>Diacritic F1</span></div>
             </div>
             <div class="case-footer">
               <ul class="tech-list">
@@ -548,7 +588,7 @@
             </div>
           </article>
 
-          <article class="sub-card spotlight reveal" data-tracks="llm backend">
+          <article class="sub-card spotlight reveal" data-tilt data-tracks="llm backend">
             <div class="case-meta">
               <span class="case-id">PRJ &mdash; 06</span>
               <span class="tag">GRAPH RAG</span>
@@ -574,6 +614,24 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ==================== OPTICAL CALIBRATION PLATE ==================== -->
+    <section class="plate-band" aria-hidden="true">
+      <div class="shell reveal">
+        <figure class="plate-frame spotlight">
+          <div class="plate-media">
+            <picture>
+              <source srcset="assets/img/prism-refraction.webp" type="image/webp">
+              <img src="assets/img/prism-refraction.jpg" alt="" width="1344" height="756" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <figcaption class="plate-hud">
+            <span>FIG. 01 // CONVERGENCE OF RECALL, SIGNAL &amp; CALIBRATION</span>
+            <span>MULTI-STAGE FUSION &rarr; <strong>SINGLE FOCAL THRESHOLD</strong></span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -729,6 +787,12 @@
 
     <!-- ==================== 05 / CONTACT ==================== -->
     <section class="band contact-band" id="contact">
+      <div class="contact-bg" aria-hidden="true">
+        <picture>
+          <source srcset="assets/img/prism-refraction.webp" type="image/webp">
+          <img src="assets/img/prism-refraction.jpg" alt="" width="1344" height="756" loading="lazy" decoding="async">
+        </picture>
+      </div>
       <div class="shell reveal">
         <span class="band-index">05 / CONTACT</span>
         <h2 class="contact-headline">
@@ -737,10 +801,10 @@
         <div class="contact-row">
           <a href="mailto:dzson231@gmail.com" class="contact-email">dzson231@gmail.com</a>
           <div class="contact-controls">
-            <button type="button" class="btn btn-primary copy-email-btn" data-email="dzson231@gmail.com">
+            <button type="button" class="btn btn-primary copy-email-btn" data-magnetic data-email="dzson231@gmail.com">
               <span>Copy Email</span>
             </button>
-            <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
+            <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" data-magnetic target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
             <a href="tel:+84987209198" class="btn btn-ghost">(+84) 987 209 198</a>
           </div>
         </div>
