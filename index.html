@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nguyen Van Son — AI Engineer &amp; ML Researcher</title>
-  <meta name="description" content="Nguyen Van Son (NOS) — AI Engineering student at FPT University, ICAITech 2026 Oral author, Kaggle 2x Expert (Top 1%) with 3 medals. Building calibrated LLM agents, RAG pipelines, NLP benchmarks, and OCR systems.">
+  <meta name="description" content="Nguyen Van Son (NOS) — AI Engineering student at FPT University, ICAITech 2026 Oral author, Road to AI 2026 (AI Guru) Top 10, Kaggle 2x Expert (Top 1%, 3 medals). Building million-scale IR, calibrated LLM agents, clinical time-series ML, and NLP/OCR systems.">
   <meta name="author" content="Nguyen Van Son">
   <meta name="theme-color" content="#0a0b0d">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nguyen Van Son — AI Engineer &amp; ML Researcher">
-  <meta property="og:description" content="ICAITech 2026 Oral author · Kaggle 2x Expert (Top 1%, 3 medals) · Calibrated LLM agents, NLP ablation &amp; OCR deployed end to end.">
+  <meta property="og:description" content="ICAITech 2026 Oral · AI Guru ’26 Top 10 (1.19M-doc ViBioMIR) · VAMIM ’26 Top 20 · Kaggle 2x Expert (Top 1%, 3 medals).">
   <meta property="og:url" content="https://cakho6179.github.io/portfolio/">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -88,7 +88,7 @@
               &amp; ship<span class="accent-mark">.</span>
             </h1>
             <p class="hero-lead">
-              AI Engineering undergraduate at FPT University, <strong>ICAITech 2026 Oral</strong> author, and <strong>Kaggle 2&times; Expert (Top 1%)</strong> with three international medals. I pair rigorous ablation and statistical calibration with production delivery across FastAPI, PostgreSQL, LangGraph, and Docker.
+              AI Engineering undergraduate at FPT University, <strong>ICAITech 2026 Oral</strong> author, <strong>Road to AI 2026 (AI Guru) Top 10</strong>, and <strong>Kaggle 2&times; Expert (Top 1%)</strong> with three international medals. I build million-scale multilingual IR, calibrated LLM agents, clinical time-series ML, and audited NLP/OCR systems.
             </p>
             <div class="hero-actions">
               <a href="#systems" class="btn btn-primary">
@@ -133,10 +133,17 @@
                 </dd>
               </div>
               <div class="ledger-row">
-                <dt>Shipped Triage</dt>
+                <dt>National Finals</dt>
                 <dd>
-                  <span class="ledger-val">34.5 ms</span>
-                  <span class="ledger-sub">100% P1 recall &middot; 98.3% routing</span>
+                  <span class="ledger-val">Top 10 &middot; Top 20</span>
+                  <span class="ledger-sub">AI Guru &rsquo;26 &middot; VAMIM &rsquo;26 Track 3</span>
+                </dd>
+              </div>
+              <div class="ledger-row">
+                <dt>IR &amp; Triage Scale</dt>
+                <dd>
+                  <span class="ledger-val">1.19M Docs</span>
+                  <span class="ledger-sub">3.12M vectors &middot; 34.5 ms ITSS</span>
                 </dd>
               </div>
             </dl>
@@ -213,11 +220,11 @@
         <div class="systems-intro reveal">
           <h2 class="section-heading">Built to be <em>audited</em>, not just demoed.</h2>
           <div class="filter-bar" role="tablist" aria-label="Filter projects by role track">
-            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All <span class="chip-count">5</span></button>
-            <button type="button" class="filter-chip" data-filter="llm" role="tab" aria-selected="false">LLM / Agents <span class="chip-count">3</span></button>
-            <button type="button" class="filter-chip" data-filter="ml" role="tab" aria-selected="false">ML / NLP <span class="chip-count">4</span></button>
-            <button type="button" class="filter-chip" data-filter="vision" role="tab" aria-selected="false">Vision / OCR <span class="chip-count">2</span></button>
-            <button type="button" class="filter-chip" data-filter="backend" role="tab" aria-selected="false">Backend <span class="chip-count">3</span></button>
+            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All <span class="chip-count">6</span></button>
+            <button type="button" class="filter-chip" data-filter="llm" role="tab" aria-selected="false">LLM / IR <span class="chip-count">3</span></button>
+            <button type="button" class="filter-chip" data-filter="ml" role="tab" aria-selected="false">ML / NLP <span class="chip-count">5</span></button>
+            <button type="button" class="filter-chip" data-filter="vision" role="tab" aria-selected="false">Vision / OCR <span class="chip-count">1</span></button>
+            <button type="button" class="filter-chip" data-filter="backend" role="tab" aria-selected="false">Backend <span class="chip-count">5</span></button>
           </div>
         </div>
 
@@ -269,7 +276,7 @@
               <span>PIPELINE INSPECTOR // MULTI-GATE LANGGRAPH</span>
               <span class="wb-hint">SELECT GATE</span>
             </div>
-            <div class="gate-track" role="tablist" aria-label="ITSS decision gates">
+            <div class="gate-track" id="itssGates" role="tablist" aria-label="ITSS decision gates">
               <button type="button" class="gate-node is-active" data-gate="0" role="tab" aria-selected="true">
                 <span class="gate-num">G01</span>
                 <span class="gate-name">PII Redaction</span>
@@ -313,47 +320,105 @@
           </div>
         </article>
 
-        <!-- FLAGSHIP 02: PURE BERT TOPIC BENCHMARK -->
-        <article class="flagship flagship-flip spotlight reveal" data-tracks="ml">
-          <div class="workbench" aria-label="Interactive S0 to S4 BERT ablation chart">
+        <!-- FLAGSHIP 02: VIBIOMIR MULTILINGUAL MEDICAL IR -->
+        <article class="flagship flagship-flip spotlight reveal" data-tracks="llm ml backend">
+          <div class="workbench" aria-label="Interactive ViBioMIR 4-stage retrieval pipeline explorer">
             <div class="workbench-bar">
-              <span>ABLATION LADDER // test_2021 (@0.5, SEED 42)</span>
-              <span class="wb-hint">STEP THROUGH S0&ndash;S4</span>
+              <span>IR PIPELINE INSPECTOR // OPEN-WEIGHTS &le;15B</span>
+              <span class="wb-hint">SELECT STAGE</span>
             </div>
-
-            <div class="chart-wrap">
-              <svg id="ablationSvg" viewBox="0 0 520 215" role="img" aria-label="Line chart of Macro-F1, Micro-F1, and Tail-7 F1 progression from S0 to S4 on test_2021"></svg>
+            <div class="gate-track" id="vibiomirGates" role="tablist" aria-label="ViBioMIR pipeline stages">
+              <button type="button" class="gate-node is-active" data-vstage="0" role="tab" aria-selected="true">
+                <span class="gate-num">S01</span>
+                <span class="gate-name">1.19M Crawl</span>
+              </button>
+              <button type="button" class="gate-node" data-vstage="1" role="tab" aria-selected="false">
+                <span class="gate-num">S02</span>
+                <span class="gate-name">12-List RRF</span>
+              </button>
+              <button type="button" class="gate-node" data-vstage="2" role="tab" aria-selected="false">
+                <span class="gate-num">S03</span>
+                <span class="gate-name">Tri-Head Rerank</span>
+              </button>
+              <button type="button" class="gate-node" data-vstage="3" role="tab" aria-selected="false">
+                <span class="gate-num">S04</span>
+                <span class="gate-name">argmax E[F2]</span>
+              </button>
             </div>
-
-            <div class="stage-tabs" role="tablist" aria-label="Ablation stages">
-              <button type="button" class="stage-btn" data-stage="0" role="tab" aria-selected="false">S0</button>
-              <button type="button" class="stage-btn" data-stage="1" role="tab" aria-selected="false">S1</button>
-              <button type="button" class="stage-btn" data-stage="2" role="tab" aria-selected="false">S2</button>
-              <button type="button" class="stage-btn" data-stage="3" role="tab" aria-selected="false">S3</button>
-              <button type="button" class="stage-btn" data-stage="4" role="tab" aria-selected="false">S4a</button>
-              <button type="button" class="stage-btn is-active" data-stage="5" role="tab" aria-selected="true">S4</button>
-            </div>
-
-            <div class="stage-readout" id="stageReadout" aria-live="polite">
-              <div class="stage-readout-top">
-                <strong id="stageName">S4 &mdash; Warmup EMA (0.995) + ValNLL Logit De-bias</strong>
-                <span class="stage-delta" id="stageDelta">+14.26 Ma-F1 vs S0</span>
+            <div class="gate-detail" id="vStageDetail" role="tabpanel" aria-live="polite">
+              <div class="gate-detail-head">
+                <span class="gate-detail-code" id="vGateCode">STAGE 01 / INGESTION &amp; DOCSTORE V2.1</span>
+                <span class="gate-detail-pill" id="vGatePill">1,192,673 DOCS &middot; VI/ZH/EN</span>
               </div>
-              <p id="stageDesc">1-parameter Bayes prior adjustment (&beta;* = 0.657 fit on val_2020, 0 ms overhead) cuts 209 false positives vs raw S4a (McNemar p &lt; 10&supmin;&sup5;) and shrinks ECE by 44.2%.</p>
-              <div class="stage-nums">
-                <div><span>MACRO-F1</span><strong id="stMacro">60.98</strong></div>
-                <div><span>MICRO-F1</span><strong id="stMicro">73.46</strong></div>
-                <div><span>TAIL-7 F1</span><strong id="stTail">55.47</strong></div>
-                <div><span>EXACT MATCH</span><strong id="stEm">50.09%</strong></div>
-                <div><span>MICRO ECE</span><strong id="stEce">0.0116</strong></div>
-                <div><span>T4 LATENCY</span><strong id="stMs">1.83 ms</strong></div>
+              <h4 id="vGateHeading">Million-Scale Async Crawler &amp; Verbatim Offsets</h4>
+              <p id="vGateBody">Collected 1,192,673 of 1,220,598 official medical URLs (732K VI, 221K ZH, 240K EN) using an async SQLite-resumable crawler (1,182,666 docs, per-host limits, robots.txt, trafilatura/lxml) plus Hugging Face, Common Crawl WARC, Wayback, and PubMed. Indexed 3.61M passages and flagged page furniture without deletion so output spans remain verbatim.</p>
+              <div class="gate-io">
+                <div><span>INPUT</span><code id="vGateIn">1,220,598 official URLs</code></div>
+                <div><span>OUTPUT</span><code id="vGateOut">1.19M docs &middot; 3.61M passages</code></div>
               </div>
+            </div>
+            <div class="arch-strip">
+              <span>Qwen3.5-9B</span>
+              <span class="arch-arrow">&rarr;</span>
+              <span>BM25&times;4 + BGE-M3</span>
+              <span class="arch-arrow">&rarr;</span>
+              <span>ColBERT + Rerank</span>
+              <span class="arch-arrow">&rarr;</span>
+              <span>E[F2] Cutoff</span>
+              <span class="arch-arrow">&rarr;</span>
+              <span>Verbatim Span</span>
             </div>
           </div>
 
           <div class="flagship-copy">
             <div class="case-meta">
               <span class="case-id">PRJ &mdash; 02</span>
+              <span class="tag tag-accent">TOP 10 &middot; AI GURU &rsquo;26</span>
+              <span class="case-year">2026</span>
+            </div>
+            <h3 class="case-title">ViBioMIR</h3>
+            <p class="case-subtitle">Multilingual Medical IR &amp; Verbatim Passage Retrieval &middot; Team B&#x103;ng C&aacute; Kh&ocirc; (Road to AI 2026 Stage 3)</p>
+            <p class="case-desc">
+              100% open-weights (&le;15B, zero closed APIs, no fine-tuning) cross-lingual IR engine across <strong>1,192,673 crawled VI/ZH/EN medical documents</strong> and <strong>3,120,100 BGE-M3 vectors</strong>. Combines <strong>Qwen3.5-9B</strong> query framing (12,531 variants), 4&times; BM25 + BGE-M3 dense fusion (lifting Recall@5000 from <code>0.7317</code> VI-only to <code>0.936</code>), <strong>bge-reranker-v2-m3 + ColBERT</strong> tri-head reranking, and calibrated per-query depth <code>N<sub>q</sub> = argmax E[F2(n)]</code>.
+            </p>
+            <div class="kpi-grid">
+              <div>
+                <span class="kpi-val">1.19M</span>
+                <span class="kpi-lbl">VI/ZH/EN Docs</span>
+              </div>
+              <div>
+                <span class="kpi-val">+20.4</span>
+                <span class="kpi-lbl">Recall@5K Gain</span>
+              </div>
+              <div>
+                <span class="kpi-val">0.3374</span>
+                <span class="kpi-lbl">Private FINAL F2</span>
+              </div>
+              <div>
+                <span class="kpi-val">1,200/1.2K</span>
+                <span class="kpi-lbl">Byte-Exact Repro</span>
+              </div>
+            </div>
+            <p class="case-footnote">Public #7589 hit <strong>0.3484</strong> FINAL (Private #7892: 0.3345; #7916 at 1.25&times;N<sub>q</sub>: 0.3374); rejected 3 weaker Qwen3.5-4B doc2query variants (0.3054&ndash;0.3232). 14-param p(gold) calibrated on aggregate public P/R/F2 (no pairwise labels). Ships with 17 test files, SHA-256 manifest, and 10-step trace + local BGE-M3 search web app.</p>
+            <div class="case-footer">
+              <ul class="tech-list" aria-label="Technologies used">
+                <li>Qwen3.5-9B</li>
+                <li>BGE-M3 / ColBERT</li>
+                <li>bge-reranker-v2-m3</li>
+                <li>BM25 + RRF</li>
+                <li>Async Crawler</li>
+                <li>Expected-F2 Opt</li>
+              </ul>
+              <a href="https://github.com/cakho6179/vibiomir" class="ext-link" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FLAGSHIP 03: PURE BERT TOPIC BENCHMARK -->
+        <article class="flagship spotlight reveal" data-tracks="ml backend">
+          <div class="flagship-copy">
+            <div class="case-meta">
+              <span class="case-id">PRJ &mdash; 03</span>
               <span class="tag">NLP ABLATION &middot; SOLO</span>
               <span class="case-year">2026</span>
             </div>
@@ -390,13 +455,76 @@
               <a href="https://github.com/cakho6179/tweet_topic_benchmark" class="ext-link" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
             </div>
           </div>
+
+          <div class="workbench" aria-label="Interactive S0 to S4 BERT ablation chart">
+            <div class="workbench-bar">
+              <span>ABLATION LADDER // test_2021 (@0.5, SEED 42)</span>
+              <span class="wb-hint">STEP THROUGH S0&ndash;S4</span>
+            </div>
+
+            <div class="chart-wrap">
+              <svg id="ablationSvg" viewBox="0 0 520 215" role="img" aria-label="Line chart of Macro-F1, Micro-F1, and Tail-7 F1 progression from S0 to S4 on test_2021"></svg>
+            </div>
+
+            <div class="stage-tabs" role="tablist" aria-label="Ablation stages">
+              <button type="button" class="stage-btn" data-stage="0" role="tab" aria-selected="false">S0</button>
+              <button type="button" class="stage-btn" data-stage="1" role="tab" aria-selected="false">S1</button>
+              <button type="button" class="stage-btn" data-stage="2" role="tab" aria-selected="false">S2</button>
+              <button type="button" class="stage-btn" data-stage="3" role="tab" aria-selected="false">S3</button>
+              <button type="button" class="stage-btn" data-stage="4" role="tab" aria-selected="false">S4a</button>
+              <button type="button" class="stage-btn is-active" data-stage="5" role="tab" aria-selected="true">S4</button>
+            </div>
+
+            <div class="stage-readout" id="stageReadout" aria-live="polite">
+              <div class="stage-readout-top">
+                <strong id="stageName">S4 &mdash; Warmup EMA (0.995) + ValNLL Logit De-bias</strong>
+                <span class="stage-delta" id="stageDelta">+14.26 Ma-F1 vs S0</span>
+              </div>
+              <p id="stageDesc">1-parameter Bayes prior adjustment (&beta;* = 0.657 fit on val_2020, 0 ms overhead) cuts 209 false positives vs raw S4a (McNemar p &lt; 10&supmin;&sup5;) and shrinks ECE by 44.2%.</p>
+              <div class="stage-nums">
+                <div><span>MACRO-F1</span><strong id="stMacro">60.98</strong></div>
+                <div><span>MICRO-F1</span><strong id="stMicro">73.46</strong></div>
+                <div><span>TAIL-7 F1</span><strong id="stTail">55.47</strong></div>
+                <div><span>EXACT MATCH</span><strong id="stEm">50.09%</strong></div>
+                <div><span>MICRO ECE</span><strong id="stEce">0.0116</strong></div>
+                <div><span>T4 LATENCY</span><strong id="stMs">1.83 ms</strong></div>
+              </div>
+            </div>
+          </div>
+
         </article>
 
         <!-- SECONDARY COMPACT SYSTEMS GRID -->
         <div class="sub-grid">
+          <article class="sub-card spotlight reveal" data-tracks="ml backend">
+            <div class="case-meta">
+              <span class="case-id">PRJ &mdash; 04</span>
+              <span class="tag tag-accent">VAMIM &rsquo;26 &middot; TOP 20</span>
+              <span class="case-year">2026</span>
+            </div>
+            <h3 class="sub-title">MedBridge ActiveWard</h3>
+            <p class="sub-desc">
+              Team clinical forecasting prototype (VAMIM 2026 Track 3). Blind cross-hospital evaluation on untouched <strong>Hospital B (20K patients, 761,995h, PhysioNet 2019)</strong> at <strong>92.4% ward missingness</strong>: LightGBM + PyTorch causal GRU (MC-Dropout) with Split Conformal 90% bands, CKD-EPI eGFR/KDIGO safety checks, and offline FastAPI UI.
+            </p>
+            <div class="sub-metrics">
+              <div><strong>0.7649</strong><span>Blind AUROC</span></div>
+              <div><strong>0.2620</strong><span>Utility (vs 0.044)</span></div>
+              <div><strong>37.0h</strong><span>Median Lead</span></div>
+            </div>
+            <div class="case-footer">
+              <ul class="tech-list">
+                <li>PyTorch GRU</li>
+                <li>LightGBM</li>
+                <li>Conformal 90%</li>
+                <li>FastAPI</li>
+              </ul>
+              <span class="lt-link is-muted">Offline Prototype</span>
+            </div>
+          </article>
+
           <article class="sub-card spotlight reveal" data-tracks="vision ml">
             <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 03</span>
+              <span class="case-id">PRJ &mdash; 05</span>
               <span class="tag">VISION / OCR</span>
               <span class="case-year">2026</span>
             </div>
@@ -422,7 +550,7 @@
 
           <article class="sub-card spotlight reveal" data-tracks="llm backend">
             <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 04</span>
+              <span class="case-id">PRJ &mdash; 06</span>
               <span class="tag">GRAPH RAG</span>
               <span class="case-year">2025</span>
             </div>
@@ -443,32 +571,6 @@
                 <li>NetworkX</li>
               </ul>
               <a href="https://github.com/cakho6179/RagLaw" class="ext-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-            </div>
-          </article>
-
-          <article class="sub-card spotlight reveal" data-tracks="llm ml vision backend">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 05</span>
-              <span class="tag">DOCUMENT AI</span>
-              <span class="case-year">2025</span>
-            </div>
-            <h3 class="sub-title">PDF Extraction &amp; Hybrid RAG Pipeline</h3>
-            <p class="sub-desc">
-              Built for Viettel AI Race. Parses complex technical PDFs into Markdown via MinerU, then applies a <strong>custom LightGBM classifier</strong> to reconstruct document hierarchy before chunking &mdash; reducing retrieval hallucinations into a Qwen-3B QA backend.
-            </p>
-            <div class="sub-flow" aria-label="Search stages">
-              <span>MinerU PDF</span>
-              <span>LightGBM Tree</span>
-              <span>BM25 + Cross-Encoder</span>
-            </div>
-            <div class="case-footer">
-              <ul class="tech-list">
-                <li>Qwen-3B</li>
-                <li>MinerU</li>
-                <li>LightGBM</li>
-                <li>BM25</li>
-              </ul>
-              <a href="https://github.com/noskaiser2310/RAG_Q-A" class="ext-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
             </div>
           </article>
         </div>
@@ -500,11 +602,21 @@
           <li class="lt-row">
             <span class="lt-year">2026</span>
             <div class="lt-main">
-              <span class="lt-title">Road to AI 2026</span>
-              <span class="lt-org">Team C&aacute; Kh&ocirc; &middot; Applied AI Track</span>
+              <span class="lt-title">Road to AI 2026 (AI Guru)</span>
+              <span class="lt-org">Team B&#x103;ng C&aacute; Kh&ocirc; &middot; Multilingual Medical IR (ViBioMIR)</span>
             </div>
             <span class="lt-award">Stage 3 Finalist</span>
             <span class="lt-pct">Top 10</span>
+            <a href="https://github.com/cakho6179/vibiomir" class="lt-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+          </li>
+          <li class="lt-row">
+            <span class="lt-year">2026</span>
+            <div class="lt-main">
+              <span class="lt-title">VAMIM 2026 &mdash; Track 3 (MedTech Innovation: BUILD)</span>
+              <span class="lt-org">Team &middot; MedBridge ActiveWard</span>
+            </div>
+            <span class="lt-award">Finalist</span>
+            <span class="lt-pct">Top 20</span>
             <span class="lt-link is-muted">&mdash;</span>
           </li>
           <li class="lt-row">
@@ -572,47 +684,47 @@
         <div class="stack-grid reveal">
           <div class="stack-col">
             <span class="stack-num">A</span>
-            <h3>LLM, RAG &amp; Agents</h3>
-            <p class="stack-proof">Proven in ITSS, RagLaw, Viettel AI Race</p>
+            <h3>LLM, IR &amp; Agents</h3>
+            <p class="stack-proof">Proven in ViBioMIR, ITSS, RagLaw</p>
             <ul>
+              <li>Cross-Lingual IR (1.19M Docs, RRF)</li>
+              <li>BGE-M3 (Dense, Sparse &amp; ColBERT)</li>
+              <li>bge-reranker-v2-m3 &amp; Qwen3.5-9B</li>
               <li>LangGraph (stateful routing &amp; HITL)</li>
-              <li>RAG &amp; Hybrid Search (BM25 + Dense)</li>
-              <li>Cross-Encoder Reranking &amp; BGE-M3</li>
               <li>Qdrant Vector DB &amp; NetworkX Graphs</li>
               <li>MinerU PDF Parsing &amp; Prompt Eng.</li>
-              <li>Golden / Held-Out LLM Evaluation</li>
             </ul>
           </div>
           <div class="stack-col">
             <span class="stack-num">B</span>
             <h3>ML, DL &amp; Vision</h3>
-            <p class="stack-proof">Proven in TRIAGEGEIST, Pure BERT, HTR OCR</p>
+            <p class="stack-proof">Proven in ActiveWard, Pure BERT, HTR OCR</p>
             <ul>
               <li>PyTorch &amp; Hugging Face Transformers</li>
               <li>XGBoost, LightGBM &amp; scikit-learn</li>
+              <li>Causal GRU (MC-Dropout) &amp; Time Series</li>
               <li>CNN (ResNet34), RNN (BiLSTM), CTC</li>
-              <li>Ordinal Regression &amp; Feature Eng.</li>
-              <li>LLRD, Multi-Sample Dropout, EMA</li>
-              <li>RDKit (molecular canonicalization)</li>
+              <li>Ordinal Regression &amp; LLRD / EMA</li>
+              <li>RDKit (SMILES / Polymer ML)</li>
             </ul>
           </div>
           <div class="stack-col">
             <span class="stack-num">C</span>
             <h3>Evaluation &amp; Rigor</h3>
-            <p class="stack-proof">Proven in Pure BERT &amp; ITSS</p>
+            <p class="stack-proof">Proven in ViBioMIR, Pure BERT, ActiveWard</p>
             <ul>
-              <li>ValNLL Bayes Prior Logit De-biasing</li>
-              <li>Platt Scaling &amp; ECE Calibration</li>
-              <li>McNemar &amp; Bootstrap 95% CI Tests</li>
-              <li>Selective Prediction &amp; Deferral</li>
-              <li>Slice &amp; Linguistic Polysemy Audits</li>
-              <li>Multi-Model Label-Noise Consensus</li>
+              <li>Expected-F2 Adaptive Cutoff Opt.</li>
+              <li>Split Conformal 90% &amp; Blind Validation</li>
+              <li>ValNLL Bayes De-bias &amp; Platt ECE</li>
+              <li>5-Seed t-Test, McNemar &amp; Bootstrap CI</li>
+              <li>Selective Prediction &amp; Noise Audits</li>
+              <li>Byte-Exact SHA-256 Reproducibility</li>
             </ul>
           </div>
           <div class="stack-col">
             <span class="stack-num">D</span>
             <h3>Languages &amp; Deployment</h3>
-            <p class="stack-proof">Proven in ITSS, RagLaw, Code Golf</p>
+            <p class="stack-proof">Proven in ITSS, ViBioMIR, Pure BERT, ActiveWard</p>
             <ul>
               <li>Python &amp; SQL (pandas, NumPy)</li>
               <li>FastAPI &amp; PostgreSQL</li>

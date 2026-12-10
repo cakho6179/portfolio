@@ -44,6 +44,41 @@
     },
   ];
 
+  const VIBIOMIR_STAGES = [
+    {
+      code: "STAGE 01 / INGESTION & DOCSTORE V2.1",
+      pill: "1,192,673 DOCS · VI/ZH/EN",
+      heading: "Million-Scale Async Crawler & Verbatim Offsets",
+      body: "Collected 1,192,673 of 1,220,598 official medical URLs (732K VI, 221K ZH, 240K EN) using an async SQLite-resumable crawler (1,182,666 docs, per-host limits, robots.txt, trafilatura/lxml) plus Hugging Face, Common Crawl WARC, Wayback, and PubMed. Indexed 3.61M passages and flagged page furniture without deletion so output spans remain verbatim.",
+      input: "1,220,598 official URLs",
+      output: "1.19M docs · 3.61M passages",
+    },
+    {
+      code: "STAGE 02 / CROSS-LINGUAL RETRIEVAL",
+      pill: "RECALL@5K: 0.7317 → 0.936",
+      heading: "Qwen3.5-9B Query Framing & 12-List RRF Pool",
+      body: "Greedy decoding with open-weights Qwen3.5-9B produced 12,531 VI/ZH/EN query variants across 1,200 Vietnamese medical questions. Fused 4× BM25 indexes and 3,120,100 BGE-M3 dense vectors via RRF (k=60) into a 2,500-candidate pool (1,500 VI · 500 ZH · 500 EN), gaining +20.4 Recall@5000 points over Vietnamese-only retrieval.",
+      input: "1,200 VI queries → 12,531 variants",
+      output: "2,500 cross-lingual candidates/q",
+    },
+    {
+      code: "STAGE 03 / MULTI-STAGE RERANKING",
+      pill: "BGE-RERANKER-V2-M3 + COLBERT",
+      heading: "Cross-Encoder & BGE-M3 Tri-Head Fusion",
+      body: "Scored candidates with bge-reranker-v2-m3 at both doc level (rr3) and all-passage level (rr4), fused with BGE-M3 tri-head scoring m3all (0.4 dense + 0.2 sparse + 0.4 ColBERT) across the top 1,200 candidates. Rejected 3 Qwen3.5-4B doc2query variants that scored lower on private LB (0.3054–0.3232 vs 0.3345–0.3374).",
+      input: "top-2,500 pool / top-1,200 m3all",
+      output: "rr3, rr4, tri-head m3all scores",
+    },
+    {
+      code: "STAGE 04 / EXPECTED-F2 DEPTH & REPRO",
+      pill: "1,200/1,200 · BYTE-EXACT SHA-256",
+      heading: "Adaptive Per-Query Cutoff N_q = argmax E[F2]",
+      body: "Because F2 weights recall 4× over precision, a 14-parameter logit p(gold) calibrator (fit on aggregate public P/R/F2 across 27 runs, no pairwise labels) selects an optimal depth per query (mean 157.4 docs, 162.7 chunks), expanding greedy windows ≤ 4,500 chars around the top rr4 seed. Verified byte-exact submission.json SHA-256.",
+      input: "calibrated p(gold) per candidate",
+      output: "Pub 0.3484 · Priv 0.3374 FINAL",
+    },
+  ];
+
   // Exact reconciled test_2021 (@0.5, seed 42, Tesla T4) figures from datafirst_full_report_data.json
   const ABLATION_STAGES = [
     {
@@ -210,46 +245,70 @@
     });
   }
 
-  /* 4. Interactive ITSS 4-Gate Inspector */
-  const gateNodes = Array.from(document.querySelectorAll(".gate-node"));
-  const gateCode = document.getElementById("gateCode");
-  const gatePill = document.getElementById("gatePill");
-  const gateHeading = document.getElementById("gateHeading");
-  const gateBody = document.getElementById("gateBody");
-  const gateIn = document.getElementById("gateIn");
-  const gateOut = document.getElementById("gateOut");
+  /* 4. Interactive 4-Stage Inspectors (ITSS & ViBioMIR, strictly scoped) */
+  function bindStageInspector(containerId, items, ids) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const nodes = Array.from(container.querySelectorAll(".gate-node"));
+    const els = {
+      code: document.getElementById(ids.code),
+      pill: document.getElementById(ids.pill),
+      heading: document.getElementById(ids.heading),
+      body: document.getElementById(ids.body),
+      input: document.getElementById(ids.input),
+      output: document.getElementById(ids.output),
+    };
 
-  function selectGate(idx) {
-    const g = ITSS_GATES[idx];
-    if (!g) return;
-    gateNodes.forEach((n, i) => {
-      const active = i === idx;
-      n.classList.toggle("is-active", active);
-      n.setAttribute("aria-selected", String(active));
+    function select(idx) {
+      const g = items[idx];
+      if (!g) return;
+      nodes.forEach((n, i) => {
+        const active = i === idx;
+        n.classList.toggle("is-active", active);
+        n.setAttribute("aria-selected", String(active));
+      });
+      if (els.code) els.code.textContent = g.code;
+      if (els.pill) els.pill.textContent = g.pill;
+      if (els.heading) els.heading.textContent = g.heading;
+      if (els.body) els.body.textContent = g.body;
+      if (els.input) els.input.textContent = g.input;
+      if (els.output) els.output.textContent = g.output;
+    }
+
+    nodes.forEach((node, idx) => {
+      node.addEventListener("click", () => select(idx));
+      node.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+          e.preventDefault();
+          const next = (idx + 1) % nodes.length;
+          select(next);
+          nodes[next].focus();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const prev = (idx - 1 + nodes.length) % nodes.length;
+          select(prev);
+          nodes[prev].focus();
+        }
+      });
     });
-    if (gateCode) gateCode.textContent = g.code;
-    if (gatePill) gatePill.textContent = g.pill;
-    if (gateHeading) gateHeading.textContent = g.heading;
-    if (gateBody) gateBody.textContent = g.body;
-    if (gateIn) gateIn.textContent = g.input;
-    if (gateOut) gateOut.textContent = g.output;
   }
 
-  gateNodes.forEach((node, idx) => {
-    node.addEventListener("click", () => selectGate(idx));
-    node.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-        e.preventDefault();
-        const next = (idx + 1) % gateNodes.length;
-        selectGate(next);
-        gateNodes[next].focus();
-      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-        e.preventDefault();
-        const prev = (idx - 1 + gateNodes.length) % gateNodes.length;
-        selectGate(prev);
-        gateNodes[prev].focus();
-      }
-    });
+  bindStageInspector("itssGates", ITSS_GATES, {
+    code: "gateCode",
+    pill: "gatePill",
+    heading: "gateHeading",
+    body: "gateBody",
+    input: "gateIn",
+    output: "gateOut",
+  });
+
+  bindStageInspector("vibiomirGates", VIBIOMIR_STAGES, {
+    code: "vGateCode",
+    pill: "vGatePill",
+    heading: "vGateHeading",
+    body: "vGateBody",
+    input: "vGateIn",
+    output: "vGateOut",
   });
 
   /* 5. Interactive S0-S4 SVG Ablation Chart */
