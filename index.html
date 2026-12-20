@@ -3,228 +3,377 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nguyen Van Son — AI Engineer &amp; ML Researcher</title>
-  <meta name="description" content="Nguyen Van Son (NOS) — AI Engineering student at FPT University, ICAITech 2026 Oral author, Road to AI 2026 (AI Guru) Top 10, VAMIM 2026 Top 20, Kaggle 2x Expert (Top 1%, 2 NeurIPS 2025 medals). Building million-scale IR, calibrated LLM agents, clinical time-series ML, and NLP/OCR systems.">
+  <title>Nguyen Van Son | AI Engineer, Applied Machine Learning &amp; Research</title>
+  <meta name="description" content="Nguyen Van Son (NOS), AI Engineering undergraduate at FPT University. ICAITech 2026 oral author, Road to AI 2026 Top 10, VAMIM 2026 Top 20, and Kaggle 2x Expert building multilingual retrieval, agentic workflows, and calibrated NLP systems.">
   <meta name="author" content="Nguyen Van Son">
-  <meta name="theme-color" content="#0a0b0d">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="index, follow">
 
-  <!-- Open Graph -->
+  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Nguyen Van Son — AI Engineer &amp; ML Researcher">
-  <meta property="og:description" content="ICAITech 2026 Oral · AI Guru ’26 Top 10 (1.19M-doc ViBioMIR) · VAMIM ’26 Top 20 · Kaggle 2x Expert (Top 1%, 2 NeurIPS 2025 medals).">
+  <meta property="og:title" content="Nguyen Van Son | AI Engineer, Applied Machine Learning &amp; Research">
+  <meta property="og:description" content="ICAITech 2026 oral paper, 1.19M document ViBioMIR multilingual IR, 5 seed BERT calibration benchmark, and LangGraph triage workflows.">
   <meta property="og:url" content="https://cakho6179.github.io/portfolio/">
+  <meta property="og:image" content="https://cakho6179.github.io/portfolio/assets/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nguyen Van Son | AI Engineer &amp; Applied ML">
+  <meta name="twitter:description" content="Verified AI engineering systems: ViBioMIR, Pure BERT 5 seed benchmark, ITSS LangGraph platform, and MedBridge ActiveWard.">
+  <meta name="twitter:image" content="https://cakho6179.github.io/portfolio/assets/img/og-card.png">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preload" as="image" type="image/webp" href="assets/img/hero-field.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Structured Data (A7 SEO & AEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Nguyen Van Son",
+        "alternateName": "NOS",
+        "jobTitle": "AI Engineer | Applied Machine Learning & Research",
+        "affiliation": { "@type": "EducationalOrganization", "name": "FPT University" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Hanoi", "addressCountry": "VN" },
+        "url": "https://cakho6179.github.io/portfolio/",
+        "sameAs": [
+          "https://github.com/cakho6179",
+          "https://www.kaggle.com/snnguynvnk19hl",
+          "https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the Pure BERT FastAPI inference service deployed in the cloud?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is a local CPU FastAPI inference API with a Dockerfile and ONNX Runtime FP32 backend (no PyTorch runtime dependency). Exported ONNX model weights are mounted separately, the route field returns a margin based JSON deferral flag without calling an external LLM, and the suite contains 16 pytest unit tests (12 preprocessing, 4 API contract tests)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why was dynamic INT8 quantization rejected on Pure BERT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Dynamic PTQ INT8 caused Macro F1 to collapse from 60.98 to 37.50 on test_2021 due to activation outliers in fine tuned BERT feed forward layers. ONNX Runtime FP32 preserved numerical parity (max absolute logit difference 1.3e-5) while delivering a 1.20x CPU speedup at batch size 1 on 4 threads."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How was MedBridge ActiveWard evaluated without data leakage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Models were trained on PhysioNet 2019 ICU Hospital A (20,336 patients) under simulated general ward observation sparsity (92.4% feature missingness) and evaluated under hospital held out cross site evaluation on untouched Hospital B (20,000 patients, 5.71% sepsis prevalence, 761,995 hourly rows)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the 34.5 ms latency metric in ITSS Service Desk measure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It measures mean routing latency on the deterministic rule based fast path in offline first mode, evaluated alongside a 60 case golden set and a 30 case held out set."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link button-sm" href="#main">Skip to content</a>
 
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a href="#top" class="wordmark" aria-label="Nguyen Van Son home">
-        <span class="wordmark-name">NVS</span><span class="wordmark-dot" aria-hidden="true">.</span>
-        <span class="wordmark-meta">PORTFOLIO / 2026</span>
+  <!-- B7 Floating Translucent Pill Navigation -->
+  <div class="nav-wrap" id="top">
+    <header class="floating-nav" role="banner">
+      <a href="#hero" class="brand-mark title-4" aria-label="Nguyen Van Son home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Nguyen Van Son</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#publication" class="nav-item"><span>01</span>Publication</a>
-        <a href="#systems" class="nav-item"><span>02</span>Systems</a>
-        <a href="#achievements" class="nav-item"><span>03</span>Achievements</a>
-        <a href="#stack" class="nav-item"><span>04</span>Stack</a>
-        <a href="v2/" class="nav-item nav-switch" title="Switch to Pelagic Sky 3D Edition">Sky 3D &#8599;</a>
-        <a href="#contact" class="nav-item nav-cta" data-magnetic>Contact</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#publication" class="nav-link title-4">Publication</a>
+        <a href="#systems" class="nav-link title-4">Systems</a>
+        <a href="#achievements" class="nav-link title-4">Achievements</a>
+        <a href="#stack" class="nav-link title-4">Stack</a>
+        <a href="#faq" class="nav-link title-4">FAQ</a>
+        <a href="v2/" class="nav-link nav-switch title-4" title="Switch to Pelagic Sky 3D edition">
+          <span>Pelagic 3D</span>
+          <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="64" y1="192" x2="192" y2="64"/>
+            <polyline points="88 64 192 64 192 168"/>
+          </svg>
+        </a>
       </nav>
 
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </header>
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+      <a href="assets/cv/NguyenVanSon_Resume.pdf" class="nav-cta button-sm" target="_blank" rel="noopener noreferrer">
+        <span>Resume PDF</span>
+        <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="128" y1="40" x2="128" y2="160"/>
+          <polyline points="80 112 128 160 176 112"/>
+          <path d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152"/>
+        </svg>
+      </a>
 
-  <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <span class="menu-line menu-line-top" aria-hidden="true"></span>
+        <span class="menu-line menu-line-bottom" aria-hidden="true"></span>
+      </button>
+    </header>
+  </div>
+
+  <!-- B7 Full-Height Mobile Drawer with 60ms Staggered Links -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
     <nav class="drawer-nav" aria-label="Mobile navigation">
-      <a href="#publication" class="drawer-link"><span>01</span>Publication</a>
-      <a href="#systems" class="drawer-link"><span>02</span>Selected Systems</a>
-      <a href="#achievements" class="drawer-link"><span>03</span>Achievements</a>
-      <a href="#background" class="drawer-link"><span>04</span>Education &amp; Club</a>
-      <a href="#stack" class="drawer-link"><span>05</span>Evidence-Backed Stack</a>
-      <a href="#contact" class="drawer-link"><span>06</span>Contact</a>
-      <a href="v2/" class="drawer-link"><span>V2</span>Pelagic Sky 3D Edition &#8599;</a>
+      <a href="#publication" class="drawer-link title-2">
+        <span>Publication</span>
+        <span class="caption-4 mono">01</span>
+      </a>
+      <a href="#systems" class="drawer-link title-2">
+        <span>Selected systems</span>
+        <span class="caption-4 mono">02</span>
+      </a>
+      <a href="#achievements" class="drawer-link title-2">
+        <span>Achievements</span>
+        <span class="caption-4 mono">03</span>
+      </a>
+      <a href="#stack" class="drawer-link title-2">
+        <span>Technical stack</span>
+        <span class="caption-4 mono">04</span>
+      </a>
+      <a href="#faq" class="drawer-link title-2">
+        <span>Technical FAQ</span>
+        <span class="caption-4 mono">05</span>
+      </a>
+      <a href="#contact" class="drawer-link title-2">
+        <span>Contact</span>
+        <span class="caption-4 mono">06</span>
+      </a>
+      <a href="v2/" class="drawer-link title-2">
+        <span>Pelagic Sky 3D edition</span>
+        <span class="caption-4 mono">V2</span>
+      </a>
     </nav>
     <div class="drawer-foot">
-      <a href="https://github.com/cakho6179" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" rel="noopener noreferrer">Kaggle</a>
-      <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="assets/cv/NguyenVanSon_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-primary button-sm" target="_blank" rel="noopener noreferrer">Download resume PDF</a>
+      <a href="https://github.com/cakho6179" class="btn btn-secondary button-sm" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.kaggle.com/snnguynvnk19hl" class="btn btn-secondary button-sm" target="_blank" rel="noopener noreferrer">Kaggle</a>
+      <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" class="btn btn-secondary button-sm" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
 
   <main id="main">
-    <!-- ==================== HERO ==================== -->
+    <!-- ==================== B5 HERO SECTION ==================== -->
     <section class="hero" id="hero">
-      <div class="hero-backdrop" aria-hidden="true">
-        <picture class="hero-art">
-          <source srcset="assets/img/hero-field.webp" type="image/webp">
-          <img src="assets/img/hero-field.jpg" alt="" width="1344" height="756" decoding="async" fetchpriority="high">
-        </picture>
-        <div class="hero-scrim"></div>
-        <canvas id="heroCanvas" class="hero-canvas"></canvas>
-      </div>
       <div class="shell">
-        <div class="hero-rail">
-          <div class="status-pill">
+        <div class="hero-top-meta">
+          <div class="status-pill caption-4">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>OPEN FOR AI / ML / RESEARCH ROLES</span>
+            <span>Open for AI Engineer, ML &amp; Applied Research roles</span>
           </div>
-          <div class="rail-meta">
-            <span>21.0285&deg;N 105.8542&deg;E &mdash; HANOI, VN</span>
-            <span class="rail-sep" aria-hidden="true">/</span>
+          <div class="caption-4 mono" style="color: var(--ink-muted);">
+            <span>Hanoi, Vietnam</span>
+            <span> &middot; </span>
             <span id="localClock" aria-label="Hanoi local time">ICT +07</span>
           </div>
         </div>
 
         <div class="hero-grid">
-          <div class="hero-primary">
-            <p class="eyebrow">NGUYEN VAN SON &middot; AI ENGINEER &amp; ML RESEARCHER</p>
-            <h1 class="hero-title">
-              <span class="hero-line"><span>Systems that</span></span>
-              <span class="hero-line"><span><em>calibrate</em>, reason</span></span>
-              <span class="hero-line"><span>&amp; ship<span class="accent-mark">.</span></span></span>
+          <div class="hero-copy">
+            <p class="caption-3 mono" style="color: var(--ink-muted);">AI ENGINEER | APPLIED MACHINE LEARNING &amp; RESEARCH</p>
+            <h1 class="heading-1 hero-headline">
+              Applied AI systems<br>
+              built for rigorous<br>
+              evaluation.
             </h1>
-            <p class="hero-lead">
-              AI Engineering undergraduate at FPT University, <strong>ICAITech 2026 Oral</strong> author, <strong>Road to AI 2026 (AI Guru) Top 10</strong>, and <strong>Kaggle 2&times; Expert (Top 1%)</strong> with two NeurIPS 2025 medals. I build million-scale multilingual IR, calibrated LLM agents, clinical time-series ML, and audited NLP/OCR systems.
+            <p class="body-3 hero-subheadline">
+              AI Engineering undergraduate at <strong>FPT University</strong> building multilingual information retrieval pipelines, stateful <strong>LangGraph</strong> workflows, and calibrated <strong>PyTorch</strong> and <strong>ONNX Runtime</strong> inference systems with verifiable baselines.
             </p>
+
+            <!-- A4: ONE Primary CTA above the fold + subtle secondary links -->
             <div class="hero-actions">
-              <a href="#systems" class="btn btn-primary" data-magnetic>
-                <span>Inspect Systems</span>
-                <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4"/>
+              <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-primary button-md" target="_blank" rel="noopener noreferrer">
+                <span>Download resume PDF</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="128" y1="40" x2="128" y2="160"/>
+                  <polyline points="80 112 128 160 176 112"/>
+                  <path d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152"/>
                 </svg>
               </a>
-              <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" data-magnetic target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
-              <button type="button" class="btn btn-link copy-email-btn" data-email="dzson231@gmail.com">
+              <a href="#systems" class="btn btn-text button-sm">
+                <span>Inspect systems</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="40" y1="128" x2="216" y2="128"/>
+                  <polyline points="144 56 216 128 144 200"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-text button-sm mono copy-email-btn" data-email="dzson231@gmail.com">
                 <span>dzson231@gmail.com</span>
-                <span class="copy-tag">Copy</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="88" y="88" width="128" height="128" rx="12"/>
+                  <path d="M168,88V52a12,12,0,0,0-12-12H52A12,12,0,0,0,40,52V156a12,12,0,0,0,12,12H88"/>
+                </svg>
               </button>
+            </div>
+
+            <!-- A2: Concise Proof Signal Directly Under Primary Action -->
+            <div class="hero-proof-inline" aria-label="Key verified credentials">
+              <span class="proof-chip caption-4"><strong>ICAITech 2026</strong> Oral paper</span>
+              <span class="proof-chip caption-4"><strong>Road to AI</strong> Team Top 10</span>
+              <span class="proof-chip caption-4"><strong>Kaggle 2&times; Expert</strong> Top 1%</span>
             </div>
           </div>
 
-          <aside class="hero-ledger spotlight" data-tilt aria-label="Verified highlights">
-            <div class="ledger-head">
-              <span>HIGHLIGHTS</span>
-              <span class="ledger-live">2026</span>
+          <!-- Hero Focal Proof Panel (B3 nested radii, B4 flat surfaces & full 4-sided borders) -->
+          <aside class="hero-panel" aria-label="Verified profile summary">
+            <div class="hero-visual-frame">
+              <picture>
+                <source srcset="assets/img/hero-field.webp" type="image/webp">
+                <img src="assets/img/hero-field.jpg" alt="Abstract dark optical monolith artwork representing structured machine learning inference" width="1344" height="756" decoding="async" fetchpriority="high">
+              </picture>
             </div>
-            <dl class="ledger-rows">
-              <div class="ledger-row">
-                <dt>Paper</dt>
-                <dd>
-                  <span class="ledger-val">ICAITech &rsquo;26 Oral</span>
-                  <span class="ledger-sub">58K NHAMCS &middot; Ordinal Regression</span>
-                </dd>
+
+            <div class="hero-highlights">
+              <div class="highlight-cell">
+                <span class="caption-5 mono">Publication</span>
+                <span class="title-4">ICAITech 2026</span>
+                <span class="caption-5">Oral &middot; 58K rows</span>
               </div>
-              <div class="ledger-row">
-                <dt>Standings</dt>
-                <dd>
-                  <span class="ledger-val">Kaggle 2&times; Expert</span>
-                  <span class="ledger-sub">2 NeurIPS Medals &middot; AI Guru Top 10</span>
-                </dd>
+              <div class="highlight-cell">
+                <span class="caption-5 mono">IR Scale</span>
+                <span class="title-4 mono">1.19M Docs</span>
+                <span class="caption-5">3.12M BGE-M3</span>
               </div>
-              <div class="ledger-row">
-                <dt>Scale</dt>
-                <dd>
-                  <span class="ledger-val">1.19M Docs &middot; 34.5 ms</span>
-                  <span class="ledger-sub">ViBioMIR IR &middot; ITSS Production</span>
-                </dd>
+              <div class="highlight-cell">
+                <span class="caption-5 mono">Kaggle</span>
+                <span class="title-4">2&times; Expert</span>
+                <span class="caption-5">2 NeurIPS medals</span>
               </div>
-            </dl>
-            <div class="ledger-links ledger-links-inline">
-              <a href="https://github.com/cakho6179" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
-              <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" rel="noopener noreferrer">Kaggle &#8599;</a>
-              <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" target="_blank" rel="noopener noreferrer">LinkedIn &#8599;</a>
+            </div>
+
+            <div class="hero-panel-links">
+              <a href="https://github.com/cakho6179" class="panel-link button-xsm" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="64" y1="192" x2="192" y2="64"/>
+                  <polyline points="88 64 192 64 192 168"/>
+                </svg>
+              </a>
+              <a href="https://www.kaggle.com/snnguynvnk19hl" class="panel-link button-xsm" target="_blank" rel="noopener noreferrer">
+                <span>Kaggle</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="64" y1="192" x2="192" y2="64"/>
+                  <polyline points="88 64 192 64 192 168"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" class="panel-link button-xsm" target="_blank" rel="noopener noreferrer">
+                <span>LinkedIn</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="64" y1="192" x2="192" y2="64"/>
+                  <polyline points="88 64 192 64 192 168"/>
+                </svg>
+              </a>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TELEMETRY MARQUEE ==================== -->
-    <div class="telemetry-ribbon" aria-label="Verified system highlights">
-      <div class="telemetry-track">
-        <div class="telemetry-group">
-          <span><b>ICAITech &rsquo;26</b> Oral Acceptance</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>1,192,673</b> VI/ZH/EN Docs Crawled</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ONNX FP32</b> CPU Inference API</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>VAMIM &rsquo;26</b> Top 20</span><span class="telemetry-sep">&#9670;</span>
-        </div>
-        <div class="telemetry-group" aria-hidden="true">
-          <span><b>ICAITech &rsquo;26</b> Oral Acceptance</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>1,192,673</b> VI/ZH/EN Docs Crawled</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ONNX FP32</b> CPU Inference API</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>VAMIM &rsquo;26</b> Top 20</span><span class="telemetry-sep">&#9670;</span>
+    <!-- ==================== VERIFIED SIGNAL BAR ==================== -->
+    <section class="signal-strip" aria-label="Core benchmark metrics">
+      <div class="shell">
+        <div class="signal-grid">
+          <div class="signal-item">
+            <span class="title-2 mono">1,192,673</span>
+            <span class="caption-5">VI/ZH/EN medical docs in ViBioMIR</span>
+          </div>
+          <div class="signal-item">
+            <span class="title-2 mono">0.7317 &rarr; 0.936</span>
+            <span class="caption-5">Document Recall@5000 across 1,200 queries</span>
+          </div>
+          <div class="signal-item">
+            <span class="title-2 mono">p = 0.0036</span>
+            <span class="caption-5">5 matched seeds paired t test on Pure BERT</span>
+          </div>
+          <div class="signal-item">
+            <span class="title-2 mono">0.7649 AUROC</span>
+            <span class="caption-5">Hospital B cross site sparse ward eval</span>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <!-- ==================== 01 / PUBLICATION ==================== -->
     <section class="band" id="publication">
       <div class="shell">
         <div class="band-head reveal">
-          <span class="band-index">01 / PUBLICATION</span>
-          <span class="band-note">PEER-REVIEWED CONFERENCE ACCEPTANCE</span>
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>01 / PUBLICATION</span>
+          </div>
+          <span class="caption-5 mono">Peer reviewed conference acceptance</span>
         </div>
 
-        <article class="pub-feature spotlight reveal">
-          <div class="pub-meta-col">
-            <span class="tag tag-accent">ORAL PRESENTATION</span>
-            <p class="pub-venue">2nd International Conference on Advanced Information Technology &amp; Computing</p>
-            <p class="pub-code">ICAITech 2026 &middot; Clinical Tabular ML</p>
-            <button type="button" class="btn btn-subtle" id="copyCitationBtn">
-              <span>Copy Citation</span>
+        <article class="pub-card reveal">
+          <div class="pub-meta">
+            <span class="pill-badge pill-badge-signal caption-3 mono">Oral acceptance</span>
+            <div>
+              <p class="body-5">2nd International Conference on Advanced Information Technology and Computing</p>
+              <p class="caption-2 mono" style="margin-top: var(--sp-50);">ICAITech 2026 &middot; Clinical tabular ML</p>
+            </div>
+            <button type="button" class="btn btn-secondary button-sm" id="copyCitationBtn">
+              <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="88" y="88" width="128" height="128" rx="12"/>
+                <path d="M168,88V52a12,12,0,0,0-12-12H52A12,12,0,0,0,40,52V156a12,12,0,0,0,12,12H88"/>
+              </svg>
+              <span>Copy citation</span>
             </button>
           </div>
-          <div class="pub-body-col">
-            <h2 class="pub-title">
-              TRIAGEGEIST: <em>Predicting 5-Level Emergency Severity Index</em> Using Ordinal Regression on NHAMCS Data
+
+          <div class="pub-body">
+            <h2 class="heading-4">
+              TRIAGEGEIST: Predicting 5 level Emergency Severity Index using ordinal regression on NHAMCS data
             </h2>
-            <p class="pub-summary">
-              Modeled emergency-department triage acuity as an ordered prediction problem rather than independent multiclass categories, engineering domain-grounded features restricted strictly to triage-time availability to prevent clinical leakage.
+            <p class="body-3">
+              Formulated emergency department triage acuity as a five level ordinal regression task rather than unordered multiclass classification. Engineered 640 triage time features from 49 raw intake variables, strictly excluding downstream clinical records to prevent data leakage.
             </p>
-            <div class="metric-strip">
-              <div class="metric-cell">
-                <span class="metric-num" data-count="58124" data-decimals="0">58,124</span>
-                <span class="metric-label">NHAMCS Records (2018&ndash;2022)</span>
+            <div class="metric-row-3">
+              <div class="metric-box">
+                <span class="heading-5 mono" data-count="58124" data-decimals="0">58,124</span>
+                <span class="caption-5">NHAMCS clinical records (2018 to 2022)</span>
               </div>
-              <div class="metric-cell">
-                <span class="metric-num" data-count="640" data-decimals="0">640</span>
-                <span class="metric-label">Features from 49 Raw Vars</span>
+              <div class="metric-box">
+                <span class="heading-5 mono" data-count="640" data-decimals="0">640</span>
+                <span class="caption-5">Triage time features from 49 variables</span>
               </div>
-              <div class="metric-cell">
-                <span class="metric-num">5-Level</span>
-                <span class="metric-label">XGBoost Ordinal Regression</span>
+              <div class="metric-box">
+                <span class="heading-5 mono">5 levels</span>
+                <span class="caption-5">XGBoost ordinal regression pipeline</span>
               </div>
             </div>
           </div>
         </article>
+      </div>
+    </section>
+
+    <!-- ==================== B11 MANDATORY TAGLINE REVEAL SECTION ==================== -->
+    <section class="tagline-band" id="thesis" aria-label="Engineering philosophy">
+      <div class="shell">
+        <div class="tagline-wrap">
+          <span class="caption-3 mono" style="color: var(--ink-muted);">ENGINEERING STANDARD</span>
+          <p class="heading-2 tagline-text" id="taglineReveal" data-tagline="Research rigor means nothing if it breaks outside the notebook. Every system below pairs measured baselines with honest limits.">
+            Research rigor means nothing if it breaks outside the notebook. Every system below pairs measured baselines with honest limits.
+          </p>
+        </div>
       </div>
     </section>
 
@@ -232,450 +381,504 @@
     <section class="band" id="systems">
       <div class="shell">
         <div class="band-head reveal">
-          <span class="band-index">02 / SELECTED SYSTEMS</span>
-          <span class="band-note">ENGINEERING BUILDS &mdash; SEPARATE FROM COMPETITIONS</span>
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>02 / SELECTED SYSTEMS</span>
+          </div>
+          <span class="caption-5 mono">Ordered by applied AI and research evidence</span>
         </div>
 
-        <div class="systems-intro reveal">
-          <h2 class="section-heading">Built to be <em>audited</em>, not just demoed.</h2>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects by role track">
-            <button type="button" class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All <span class="chip-count">6</span></button>
-            <button type="button" class="filter-chip" data-filter="llm" role="tab" aria-selected="false">LLM / IR <span class="chip-count">3</span></button>
-            <button type="button" class="filter-chip" data-filter="ml" role="tab" aria-selected="false">ML / NLP <span class="chip-count">5</span></button>
-            <button type="button" class="filter-chip" data-filter="vision" role="tab" aria-selected="false">Vision / OCR <span class="chip-count">1</span></button>
-            <button type="button" class="filter-chip" data-filter="backend" role="tab" aria-selected="false">Backend <span class="chip-count">5</span></button>
+        <div class="systems-header reveal">
+          <h2 class="heading-3">Built to be audited, not just demoed.</h2>
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by engineering track">
+            <button type="button" class="filter-chip button-sm is-active" data-filter="all" role="tab" aria-selected="true">All <span class="chip-count mono">6</span></button>
+            <button type="button" class="filter-chip button-sm" data-filter="llm" role="tab" aria-selected="false">LLM &amp; IR <span class="chip-count mono">3</span></button>
+            <button type="button" class="filter-chip button-sm" data-filter="ml" role="tab" aria-selected="false">ML &amp; NLP <span class="chip-count mono">5</span></button>
+            <button type="button" class="filter-chip button-sm" data-filter="vision" role="tab" aria-selected="false">Vision &amp; OCR <span class="chip-count mono">1</span></button>
+            <button type="button" class="filter-chip button-sm" data-filter="backend" role="tab" aria-selected="false">Backend <span class="chip-count mono">5</span></button>
           </div>
         </div>
 
-        <!-- FLAGSHIP 01: ITSS SERVICE DESK -->
-        <article class="flagship spotlight reveal" data-tracks="llm ml backend">
-          <div class="flagship-copy">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 01</span>
-              <span class="tag tag-accent">SHIPPED PRODUCTION</span>
-              <span class="case-year">2026</span>
-            </div>
-            <h3 class="case-title">ITSS Service Desk</h3>
-            <p class="case-subtitle">AI Incident Triage &amp; Self-Service Platform &middot; Product Owner &amp; AI Lead (Team of 3, AI20K)</p>
-            <p class="case-desc">
-              Multi-tenant incident triage platform routing enterprise IT tickets across <strong>6 business units</strong>. Combines a deterministic rule-based fast path with offline-first LLM reasoning, TF-IDF retrieval over <strong>37 SOPs</strong>, and Platt-calibrated confidence scores before escalating sensitive actions to human approvers.
-            </p>
-            <div class="kpi-grid">
-              <div>
-                <span class="kpi-val" data-count="100" data-decimals="0" data-suffix="%">100%</span>
-                <span class="kpi-lbl">P1 Incident Recall</span>
+        <div class="systems-stack">
+          <!-- FLAGSHIP 01: VIBIOMIR -->
+          <article class="flagship-card reveal" data-tracks="llm ml backend">
+            <div class="case-copy">
+              <div class="case-meta">
+                <span class="caption-4 mono" style="color: var(--ink-muted);">PRJ 01</span>
+                <span class="pill-badge pill-badge-signal caption-4 mono">Road to AI 2026 &middot; Team Top 10</span>
+                <span class="caption-5 mono">2026</span>
               </div>
-              <div>
-                <span class="kpi-val" data-count="98.3" data-decimals="1" data-suffix="%">98.3%</span>
-                <span class="kpi-lbl">Routing Accuracy</span>
-              </div>
-              <div>
-                <span class="kpi-val" data-count="34.5" data-decimals="1" data-suffix=" ms">34.5 ms</span>
-                <span class="kpi-lbl">Mean Latency</span>
-              </div>
-              <div>
-                <span class="kpi-val" data-count="75" data-decimals="0" data-suffix="%">75%</span>
-                <span class="kpi-lbl">Held-Out SOP Hit</span>
-              </div>
-            </div>
-            <p class="case-footnote">Evaluated on a 60-case golden set and a 30-case held-out split. Deployed on Railway with FastAPI, PostgreSQL, React, and Docker.</p>
-            <ul class="tech-list" aria-label="Technologies used">
-              <li>LangGraph</li>
-              <li>FastAPI</li>
-              <li>PostgreSQL</li>
-              <li>React</li>
-              <li>Docker</li>
-              <li>Platt Scaling</li>
-              <li>TF-IDF RAG</li>
-            </ul>
-          </div>
+              <h3 class="heading-4">ViBioMIR</h3>
+              <p class="title-3" style="color: var(--ink-muted);">Multilingual medical retrieval &amp; verbatim passage search &middot; AI Lead, Team B&#x103;ng C&aacute; Kh&ocirc;</p>
+              <p class="body-6">
+                Open weight, API independent multilingual retrieval system within a 15B parameter budget indexing <strong>1,192,673 VI/ZH/EN documents</strong> and <strong>3.12M BGE-M3 passage embeddings</strong> via an async SQLite resumable crawler. Fused four multilingual BM25 indexes (VI document, VI section, ZH, EN) with BGE-M3 dense retrieval via Reciprocal Rank Fusion, lifting document Recall@5000 across 1,200 Vietnamese queries from <code>0.7317</code> to <code>0.936</code>, then reranked with <code>bge-reranker-v2-m3</code> and BGE-M3 tri head scoring.
+              </p>
 
-          <div class="workbench" aria-label="Interactive ITSS 4-gate pipeline explorer">
-            <div class="workbench-bar">
-              <span>PIPELINE INSPECTOR // MULTI-GATE LANGGRAPH</span>
-              <span class="wb-hint" id="itssHint">AUTO TOUR &middot; SELECT GATE</span>
-            </div>
-            <div class="gate-track" id="itssGates" role="tablist" aria-label="ITSS decision gates">
-              <button type="button" class="gate-node is-active" data-gate="0" role="tab" aria-selected="true">
-                <span class="gate-num">G01</span>
-                <span class="gate-name">PII Redaction</span>
-              </button>
-              <button type="button" class="gate-node" data-gate="1" role="tab" aria-selected="false">
-                <span class="gate-num">G02</span>
-                <span class="gate-name">Calibrated Triage</span>
-              </button>
-              <button type="button" class="gate-node" data-gate="2" role="tab" aria-selected="false">
-                <span class="gate-num">G03</span>
-                <span class="gate-name">SOP-Grounded RAG</span>
-              </button>
-              <button type="button" class="gate-node" data-gate="3" role="tab" aria-selected="false">
-                <span class="gate-num">G04</span>
-                <span class="gate-name">HITL Approval</span>
-              </button>
-            </div>
-            <div class="gate-detail" id="gateDetail" role="tabpanel" aria-live="polite">
-              <div class="gate-detail-head">
-                <span class="gate-detail-code" id="gateCode">GATE 01 / INPUT BOUNDARY</span>
-                <span class="gate-detail-pill" id="gatePill">ISOLATION: 6 BUs</span>
+              <div class="kpi-grid-4">
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="1.19" data-decimals="2" data-suffix="M">1.19M</span>
+                  <span class="caption-5">VI/ZH/EN documents indexed</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="0.936" data-decimals="3">0.936</span>
+                  <span class="caption-5">Doc Recall@5000 (vs 0.7317 VI)</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="0.3374" data-decimals="4">0.3374</span>
+                  <span class="caption-5">Private mean Doc/Chunk F2</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono">1,200/1,200</span>
+                  <span class="caption-5">Byte exact SHA256 reproducibility</span>
+                </div>
               </div>
-              <h4 id="gateHeading">Pre-inference PII Scrubbing &amp; Tenant Scoping</h4>
-              <p id="gateBody">Incoming tickets are tagged to one of 6 isolated business units before any model touch. Sensitive user identifiers are redacted at ingestion so downstream prompts and audit logs stay compliant across tenant boundaries.</p>
-              <div class="gate-io">
-                <div><span>INPUT</span><code id="gateIn">raw_ticket + tenant_id</code></div>
-                <div><span>OUTPUT</span><code id="gateOut">sanitized_payload + policy_ctx</code></div>
-              </div>
-            </div>
-            <div class="arch-strip">
-              <span>React UI</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>FastAPI</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>LangGraph</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>PostgreSQL</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>Docker / Railway</span>
-            </div>
-          </div>
-        </article>
 
-        <!-- FLAGSHIP 02: VIBIOMIR MULTILINGUAL MEDICAL IR -->
-        <article class="flagship flagship-flip spotlight reveal" data-tracks="llm ml backend">
-          <div class="workbench" aria-label="Interactive ViBioMIR 4-stage retrieval pipeline explorer">
-            <div class="workbench-bar">
-              <span>IR PIPELINE INSPECTOR // OPEN-WEIGHTS &le;15B</span>
-              <span class="wb-hint" id="vibiomirHint">AUTO TOUR &middot; SELECT STAGE</span>
-            </div>
-            <div class="gate-track" id="vibiomirGates" role="tablist" aria-label="ViBioMIR pipeline stages">
-              <button type="button" class="gate-node is-active" data-vstage="0" role="tab" aria-selected="true">
-                <span class="gate-num">S01</span>
-                <span class="gate-name">1.19M Crawl</span>
-              </button>
-              <button type="button" class="gate-node" data-vstage="1" role="tab" aria-selected="false">
-                <span class="gate-num">S02</span>
-                <span class="gate-name">12-List RRF</span>
-              </button>
-              <button type="button" class="gate-node" data-vstage="2" role="tab" aria-selected="false">
-                <span class="gate-num">S03</span>
-                <span class="gate-name">Tri-Head Rerank</span>
-              </button>
-              <button type="button" class="gate-node" data-vstage="3" role="tab" aria-selected="false">
-                <span class="gate-num">S04</span>
-                <span class="gate-name">argmax E[F2]</span>
-              </button>
-            </div>
-            <div class="gate-detail" id="vStageDetail" role="tabpanel" aria-live="polite">
-              <div class="gate-detail-head">
-                <span class="gate-detail-code" id="vGateCode">STAGE 01 / INGESTION &amp; DOCSTORE V2.1</span>
-                <span class="gate-detail-pill" id="vGatePill">1,192,673 DOCS &middot; VI/ZH/EN</span>
-              </div>
-              <h4 id="vGateHeading">Million-Scale Async Crawler &amp; Verbatim Offsets</h4>
-              <p id="vGateBody">Collected 1,192,673 of 1,220,598 official medical URLs (732K VI, 221K ZH, 240K EN) using an async SQLite-resumable crawler (1,182,666 docs, per-host limits, robots.txt, trafilatura/lxml) plus Hugging Face, Common Crawl WARC, Wayback, and PubMed. Indexed 3.61M passages and flagged page furniture without deletion so output spans remain verbatim.</p>
-              <div class="gate-io">
-                <div><span>INPUT</span><code id="vGateIn">1,220,598 official URLs</code></div>
-                <div><span>OUTPUT</span><code id="vGateOut">1.19M docs &middot; 3.61M passages</code></div>
-              </div>
-            </div>
-            <div class="arch-strip">
-              <span>Qwen3.5-9B</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>BM25&times;4 + BGE-M3</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>ColBERT + Rerank</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>E[F2] Cutoff</span>
-              <span class="arch-arrow">&rarr;</span>
-              <span>Verbatim Span</span>
-            </div>
-          </div>
+              <p class="caption-5">
+                Public leaderboard score reached 0.3484 mean Doc/Chunk F2 (private: 0.3374 at 1.25&times;N<sub>q</sub>, 0.3345 base), rejecting 3 weaker Qwen3.5 4B doc2query variants (0.3054 to 0.3232). The 14 parameter logistic relevance model was calibrated on aggregate public P/R/F2 without pairwise labels.
+              </p>
 
-          <div class="flagship-copy">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 02</span>
-              <span class="tag tag-accent">TOP 10 &middot; AI GURU &rsquo;26</span>
-              <span class="case-year">2026</span>
-            </div>
-            <h3 class="case-title">ViBioMIR</h3>
-            <p class="case-subtitle">Multilingual Medical IR &amp; Verbatim Passage Retrieval &middot; Team B&#x103;ng C&aacute; Kh&ocirc; (Road to AI 2026 Stage 3)</p>
-            <p class="case-desc">
-              100% open-weights (&le;15B, zero closed APIs, no fine-tuning) cross-lingual IR engine across <strong>1,192,673 crawled VI/ZH/EN medical documents</strong> and <strong>3,120,100 BGE-M3 vectors</strong>. Combines <strong>Qwen3.5-9B</strong> query framing (12,531 variants), 4&times; BM25 + BGE-M3 dense fusion (lifting Recall@5000 from <code>0.7317</code> VI-only to <code>0.936</code>), <strong>bge-reranker-v2-m3 + ColBERT</strong> tri-head reranking, and calibrated per-query depth <code>N<sub>q</sub> = argmax E[F2(n)]</code>.
-            </p>
-            <div class="kpi-grid">
-              <div>
-                <span class="kpi-val" data-count="1.19" data-decimals="2" data-suffix="M">1.19M</span>
-                <span class="kpi-lbl">VI/ZH/EN Docs</span>
-              </div>
-              <div>
-                <span class="kpi-val" data-count="20.4" data-decimals="1" data-prefix="+">+20.4</span>
-                <span class="kpi-lbl">Recall@5K Gain</span>
-              </div>
-              <div>
-                <span class="kpi-val" data-count="0.3374" data-decimals="4">0.3374</span>
-                <span class="kpi-lbl">Private FINAL F2</span>
-              </div>
-              <div>
-                <span class="kpi-val">1,200/1.2K</span>
-                <span class="kpi-lbl">Byte-Exact Repro</span>
+              <div class="case-footer">
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li class="caption-4 mono">BGE-M3</li>
+                  <li class="caption-4 mono">ColBERT</li>
+                  <li class="caption-4 mono">bge-reranker-v2-m3</li>
+                  <li class="caption-4 mono">BM25 &amp; RRF</li>
+                  <li class="caption-4 mono">Qwen3.5-9B</li>
+                </ul>
+                <a href="https://github.com/cakho6179/vibiomir" class="btn btn-secondary button-sm" target="_blank" rel="noopener noreferrer">
+                  <span>View repository</span>
+                  <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="64" y1="192" x2="192" y2="64"/>
+                    <polyline points="88 64 192 64 192 168"/>
+                  </svg>
+                </a>
               </div>
             </div>
-            <p class="case-footnote">Public #7589 hit <strong>0.3484</strong> FINAL (Private #7892: 0.3345; #7916 at 1.25&times;N<sub>q</sub>: 0.3374); rejected 3 weaker Qwen3.5-4B doc2query variants (0.3054&ndash;0.3232). 14-param p(gold) calibrated on aggregate public P/R/F2 (no pairwise labels). Ships with 17 test files, SHA-256 manifest, and 10-step trace + local BGE-M3 search web app.</p>
-            <div class="case-footer">
+
+            <div class="workbench" aria-label="Interactive ViBioMIR 4 stage retrieval inspector">
+              <div class="workbench-bar">
+                <span class="caption-3 mono">IR PIPELINE INSPECTOR</span>
+                <span class="caption-5 mono" id="vibiomirHint">Auto tour &middot; Select stage</span>
+              </div>
+              <div class="gate-track" id="vibiomirGates" role="tablist" aria-label="ViBioMIR stages">
+                <button type="button" class="gate-node is-active" data-vstage="0" role="tab" aria-selected="true">
+                  <span class="caption-5 mono">S01</span>
+                  <span class="title-5">1.19M Crawl</span>
+                </button>
+                <button type="button" class="gate-node" data-vstage="1" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">S02</span>
+                  <span class="title-5">RRF Fusion</span>
+                </button>
+                <button type="button" class="gate-node" data-vstage="2" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">S03</span>
+                  <span class="title-5">Reranking</span>
+                </button>
+                <button type="button" class="gate-node" data-vstage="3" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">S04</span>
+                  <span class="title-5">E[F2] Depth</span>
+                </button>
+              </div>
+              <div class="gate-detail" id="vStageDetail" role="tabpanel" aria-live="polite">
+                <div class="gate-detail-head">
+                  <span class="caption-4 mono" style="color: var(--ink-muted);" id="vGateCode">STAGE 01 / INGESTION</span>
+                  <span class="pill-badge caption-4 mono" id="vGatePill">1,192,673 docs</span>
+                </div>
+                <h4 class="title-2" id="vGateHeading">Async resumable crawl and verbatim offsets</h4>
+                <p class="body-6" id="vGateBody">Collected 1,192,673 of 1,220,598 official medical URLs (732K VI, 221K ZH, 240K EN) with an async SQLite resumable crawler plus Hugging Face, Common Crawl WARC, Wayback, and PubMed. Indexed 3.61M passages and flagged page furniture without deletion so extracted spans stay verbatim.</p>
+                <div class="gate-io">
+                  <div>
+                    <span class="caption-5 mono">Input</span>
+                    <code id="vGateIn">1,220,598 official URLs</code>
+                  </div>
+                  <div>
+                    <span class="caption-5 mono">Output</span>
+                    <code id="vGateOut">1.19M docs, 3.61M passages</code>
+                  </div>
+                </div>
+              </div>
+              <div class="arch-strip caption-5 mono">
+                <span>Qwen3.5-9B</span>
+                <span>&rarr;</span>
+                <span>4 BM25 + BGE-M3</span>
+                <span>&rarr;</span>
+                <span>ColBERT + Rerank</span>
+                <span>&rarr;</span>
+                <span>Expected F2 Cutoff</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- FLAGSHIP 02: PURE BERT BENCHMARK -->
+          <article class="flagship-card reveal" data-tracks="ml backend">
+            <div class="case-copy">
+              <div class="case-meta">
+                <span class="caption-4 mono" style="color: var(--ink-muted);">PRJ 02</span>
+                <span class="pill-badge caption-4 mono">Experimental NLP &middot; Solo</span>
+                <span class="caption-5 mono">2026</span>
+              </div>
+              <h3 class="heading-4">Pure BERT Topic Benchmark</h3>
+              <p class="title-3" style="color: var(--ink-muted);">Controlled multi seed ablation, calibration, and local ONNX inference API</p>
+              <p class="body-6">
+                Evaluated fixed 110M <code>bert-base-uncased</code> (without additional tweet domain pretraining) on the 19 topic temporal <code>tweet_topic_multi</code> split (7,410 tweets), validating controlled training improvements while rejecting 8+ weaker branches. Across <strong>5 matched seeds</strong> on <code>test_2021</code>, Macro F1 rose from <strong>49.46 &plusmn; 2.12</strong> to <strong>58.61 &plusmn; 1.42</strong> (mean &plusmn; SD; paired t test <code>p = 0.0036</code>, Cohen d<sub>z</sub> = 2.74); validation NLL logit prior calibration cut ECE by <strong>33.5%</strong>, and the 5 seed ensemble reached <strong>59.66 Macro F1</strong> and <strong>0.0128 ECE</strong>.
+              </p>
+
+              <div class="kpi-grid-3">
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="58.61" data-decimals="2">58.61</span>
+                  <span class="caption-5">5 seed mean Macro F1</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="59.66" data-decimals="2">59.66</span>
+                  <span class="caption-5">5 seed ensemble Macro F1</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="1.20" data-decimals="2" data-suffix="x">1.20x</span>
+                  <span class="caption-5">ONNX FP32 CPU speedup</span>
+                </div>
+              </div>
+
+              <p class="caption-5">
+                Exported numerically faithful ONNX FP32 (max |&Delta;logit| = 1.3&times;10<sup>&minus;5</sup>, 120.96 ms vs 144.78 ms PyTorch at batch size 1 on 4 CPU threads) after rejecting dynamic INT8 due to accuracy collapse. Built a local FastAPI inference API (ONNX Runtime, no PyTorch runtime dependency) with a <code>Dockerfile</code>, margin deferral flags (<code>auto</code> / <code>defer_to_llm</code>, no external LLM call), Prometheus format <code>/metrics</code>, and 16 unit tests (12 preprocessing, 4 API; not cloud deployed).
+              </p>
+
+              <div class="case-footer">
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li class="caption-4 mono">PyTorch</li>
+                  <li class="caption-4 mono">ONNX Runtime</li>
+                  <li class="caption-4 mono">FastAPI</li>
+                  <li class="caption-4 mono">Dockerfile</li>
+                  <li class="caption-4 mono">pytest</li>
+                </ul>
+                <a href="https://github.com/cakho6179/tweet_topic_benchmark" class="btn btn-secondary button-sm" target="_blank" rel="noopener noreferrer">
+                  <span>View repository</span>
+                  <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="64" y1="192" x2="192" y2="64"/>
+                    <polyline points="88 64 192 64 192 168"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="workbench" aria-label="Interactive S0 to S4 BERT ablation chart">
+              <div class="workbench-bar">
+                <span class="caption-3 mono">ABLATION LADDER &middot; test_2021 (SEED 42)</span>
+                <span class="caption-5 mono">Select stage S0 to S4</span>
+              </div>
+
+              <div class="chart-wrap">
+                <svg id="ablationSvg" viewBox="0 0 520 215" role="img" aria-label="Line chart showing Macro F1, Micro F1, and Tail 7 F1 progression across stages S0 through S4 on test_2021"></svg>
+              </div>
+
+              <div class="stage-tabs" role="tablist" aria-label="Ablation stages">
+                <button type="button" class="stage-btn button-xsm mono" data-stage="0" role="tab" aria-selected="false">S0</button>
+                <button type="button" class="stage-btn button-xsm mono" data-stage="1" role="tab" aria-selected="false">S1</button>
+                <button type="button" class="stage-btn button-xsm mono" data-stage="2" role="tab" aria-selected="false">S2</button>
+                <button type="button" class="stage-btn button-xsm mono" data-stage="3" role="tab" aria-selected="false">S3</button>
+                <button type="button" class="stage-btn button-xsm mono" data-stage="4" role="tab" aria-selected="false">S4a</button>
+                <button type="button" class="stage-btn button-xsm mono is-active" data-stage="5" role="tab" aria-selected="true">S4</button>
+              </div>
+
+              <div class="gate-detail" id="stageReadout" aria-live="polite">
+                <div class="gate-detail-head">
+                  <strong class="title-4" id="stageName">S4: Warmup EMA + validation NLL calibration</strong>
+                  <span class="caption-4 mono" id="stageDelta" style="color: var(--accent-signal);">+14.26 Macro F1 vs S0</span>
+                </div>
+                <p class="body-6" id="stageDesc">Single parameter prior adjustment (beta* = 0.657 fit on val_2020) cut 209 false positives relative to raw S4a (McNemar p &lt; 1e-5) and reduced Micro ECE by 44.2%.</p>
+                <div class="stage-nums">
+                  <div><span class="caption-5 mono">Macro F1</span><strong class="title-4 mono" id="stMacro">60.98</strong></div>
+                  <div><span class="caption-5 mono">Micro F1</span><strong class="title-4 mono" id="stMicro">73.46</strong></div>
+                  <div><span class="caption-5 mono">Tail 7 F1</span><strong class="title-4 mono" id="stTail">55.47</strong></div>
+                  <div><span class="caption-5 mono">Exact Match</span><strong class="title-4 mono" id="stEm">50.09%</strong></div>
+                  <div><span class="caption-5 mono">Micro ECE</span><strong class="title-4 mono" id="stEce">0.0116</strong></div>
+                  <div><span class="caption-5 mono">T4 Latency</span><strong class="title-4 mono" id="stMs">1.83 ms</strong></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- FLAGSHIP 03: ITSS SERVICE DESK -->
+          <article class="flagship-card reveal" data-tracks="llm ml backend">
+            <div class="case-copy">
+              <div class="case-meta">
+                <span class="caption-4 mono" style="color: var(--ink-muted);">PRJ 03</span>
+                <span class="pill-badge caption-4 mono">Full Stack Prototype &middot; Team of 3</span>
+                <span class="caption-5 mono">2026</span>
+              </div>
+              <h3 class="heading-4">ITSS Service Desk</h3>
+              <p class="title-3" style="color: var(--ink-muted);">AI incident triage &amp; self service platform &middot; AI Lead &amp; System Architect</p>
+              <p class="body-6">
+                Architected a multi gate <strong>LangGraph</strong> workflow (PII redaction, calibrated triage, SOP grounded RAG, human approval) routing IT incidents across <strong>6 business units</strong> with tenant isolation. Paired a deterministic rule fast path with offline first LLM fallback and Platt calibrated TF IDF retrieval over <strong>37 SOPs</strong>, persisting audit trails in PostgreSQL via FastAPI, React, and Docker.
+              </p>
+
+              <div class="kpi-grid-4">
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="98.3" data-decimals="1" data-suffix="%">98.3%</span>
+                  <span class="caption-5">Action routing accuracy</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="100" data-decimals="0" data-suffix="%">100%</span>
+                  <span class="caption-5">P1 recall (zero missed cases)</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="34.5" data-decimals="1" data-suffix=" ms">34.5 ms</span>
+                  <span class="caption-5">Rule fast path mean latency</span>
+                </div>
+                <div class="kpi-tile">
+                  <span class="heading-5 mono" data-count="75" data-decimals="0" data-suffix="%">75%</span>
+                  <span class="caption-5">Held out SOP match rate</span>
+                </div>
+              </div>
+
+              <p class="caption-5">
+                Evaluated on a 60 case golden set and a 30 case held out set. Mean latency of 34.5 ms reflects the offline first deterministic rule fast path; deployed as a full stack Railway prototype.
+              </p>
+
               <ul class="tech-list" aria-label="Technologies used">
-                <li>Qwen3.5-9B</li>
-                <li>BGE-M3 / ColBERT</li>
-                <li>bge-reranker-v2-m3</li>
-                <li>BM25 + RRF</li>
-                <li>Async Crawler</li>
-                <li>Expected-F2 Opt</li>
+                <li class="caption-4 mono">LangGraph</li>
+                <li class="caption-4 mono">FastAPI</li>
+                <li class="caption-4 mono">PostgreSQL</li>
+                <li class="caption-4 mono">React</li>
+                <li class="caption-4 mono">Docker</li>
+                <li class="caption-4 mono">Platt Scaling</li>
               </ul>
-              <a href="https://github.com/cakho6179/vibiomir" class="ext-link" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
             </div>
-          </div>
-        </article>
 
-        <!-- FLAGSHIP 03: PURE BERT TOPIC BENCHMARK -->
-        <article class="flagship spotlight reveal" data-tracks="ml backend">
-          <div class="flagship-copy">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 03</span>
-              <span class="tag">NLP ABLATION &middot; SOLO</span>
-              <span class="case-year">2026</span>
-            </div>
-            <h3 class="case-title">Pure BERT Multi-Label Topic Benchmark</h3>
-            <p class="case-subtitle">Data-First S0&rarr;S4 Study &amp; 6-Stage Error Analysis on tweet_topic_multi</p>
-            <p class="case-desc">
-              Keeping a fixed <strong>109.7M-param bert-base-uncased</strong> (without tweet-domain pretraining) on 19 topics and 7,410 temporally split tweets (2019&ndash;2020 &rarr; 2020&ndash;2021), validated 4 data-first fixes while rejecting 8+ weaker branches (ZLPR, FGM, TAPT, Last-4). Verified across <strong>5 matched seeds</strong> (<code>49.46 &rarr; 58.61&plusmn;1.42</code> Macro-F1, <em>p</em> = 0.0036, <em>d<sub>z</sub></em> = 2.74; 5-seed logit ensemble <strong>59.66 Macro-F1 / 72.69 Micro-F1 / 0.0128 ECE</strong>), and exported numerically faithful <strong>ONNX Runtime FP32</strong> (<code>max |&Delta;logit| = 1.3e-5</code>, rejecting dynamic PTQ-INT8 due to accuracy collapse) behind a local <strong>FastAPI</strong> inference API with a <code>Dockerfile</code> (no PyTorch runtime dependency).
-            </p>
-            <div class="kpi-grid kpi-grid-3">
-              <div>
-                <span class="kpi-val" data-count="9.16" data-decimals="2" data-prefix="+">+9.16</span>
-                <span class="kpi-lbl">5-Seed Ma-F1 Gain</span>
+            <div class="workbench" aria-label="Interactive ITSS 4 gate pipeline inspector">
+              <div class="workbench-bar">
+                <span class="caption-3 mono">LANGGRAPH PIPELINE INSPECTOR</span>
+                <span class="caption-5 mono" id="itssHint">Auto tour &middot; Select gate</span>
               </div>
-              <div>
-                <span class="kpi-val" data-count="59.66" data-decimals="2">59.66</span>
-                <span class="kpi-lbl">5-Seed Ensemble</span>
+              <div class="gate-track" id="itssGates" role="tablist" aria-label="ITSS decision gates">
+                <button type="button" class="gate-node is-active" data-gate="0" role="tab" aria-selected="true">
+                  <span class="caption-5 mono">G01</span>
+                  <span class="title-5">PII Scrub</span>
+                </button>
+                <button type="button" class="gate-node" data-gate="1" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">G02</span>
+                  <span class="title-5">Fast Triage</span>
+                </button>
+                <button type="button" class="gate-node" data-gate="2" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">G03</span>
+                  <span class="title-5">SOP RAG</span>
+                </button>
+                <button type="button" class="gate-node" data-gate="3" role="tab" aria-selected="false">
+                  <span class="caption-5 mono">G04</span>
+                  <span class="title-5">HITL Audit</span>
+                </button>
               </div>
-              <div>
-                <span class="kpi-val" data-count="33.5" data-decimals="1" data-prefix="&#8722;" data-suffix="%">&minus;33.5%</span>
-                <span class="kpi-lbl">5-Seed Mean ECE</span>
+              <div class="gate-detail" id="gateDetail" role="tabpanel" aria-live="polite">
+                <div class="gate-detail-head">
+                  <span class="caption-4 mono" style="color: var(--ink-muted);" id="gateCode">GATE 01 / INPUT BOUNDARY</span>
+                  <span class="pill-badge caption-4 mono" id="gatePill">Isolation: 6 BUs</span>
+                </div>
+                <h4 class="title-2" id="gateHeading">Pre inference PII scrubbing and tenant scoping</h4>
+                <p class="body-6" id="gateBody">Incoming tickets are scoped to one of 6 isolated business units before any model call. Personal identifiers are redacted at ingestion so downstream prompts and audit logs preserve tenant boundaries.</p>
+                <div class="gate-io">
+                  <div>
+                    <span class="caption-5 mono">Input</span>
+                    <code id="gateIn">raw_ticket + tenant_id</code>
+                  </div>
+                  <div>
+                    <span class="caption-5 mono">Output</span>
+                    <code id="gateOut">sanitized_payload + policy_ctx</code>
+                  </div>
+                </div>
               </div>
-            </div>
-            <p class="case-footnote">Interactive chart shows bit-exact seed 42 ladder (46.72 &rarr; 60.98 Ma-F1, highest of 5 seeds: 57.52&ndash;60.98); iterative design referenced test_2021, so no SOTA claim is made. Local FastAPI API + Dockerfile emits margin-based <code>auto</code>/<code>defer_to_llm</code> flags and Prometheus-format <code>/metrics</code> (16 unit tests: 12 cleaner, 4 API; not cloud-deployed).</p>
-            <div class="case-footer">
-              <ul class="tech-list" aria-label="Technologies used">
-                <li>PyTorch</li>
-                <li>ONNX Runtime</li>
-                <li>FastAPI &amp; Docker</li>
-                <li>Bayes De-bias</li>
-                <li>5-Seed / t-Test</li>
-                <li>Prometheus</li>
-                <li>pytest</li>
-              </ul>
-              <a href="https://github.com/cakho6179/tweet_topic_benchmark" class="ext-link" target="_blank" rel="noopener noreferrer">Repository &#8599;</a>
-            </div>
-          </div>
-
-          <div class="workbench" aria-label="Interactive S0 to S4 BERT ablation chart">
-            <div class="workbench-bar">
-              <span>ABLATION LADDER // test_2021 (@0.5, SEED 42)</span>
-              <span class="wb-hint">STEP THROUGH S0&ndash;S4</span>
-            </div>
-
-            <div class="chart-wrap">
-              <svg id="ablationSvg" viewBox="0 0 520 215" role="img" aria-label="Line chart of Macro-F1, Micro-F1, and Tail-7 F1 progression from S0 to S4 on test_2021"></svg>
-            </div>
-
-            <div class="stage-tabs" role="tablist" aria-label="Ablation stages">
-              <button type="button" class="stage-btn" data-stage="0" role="tab" aria-selected="false">S0</button>
-              <button type="button" class="stage-btn" data-stage="1" role="tab" aria-selected="false">S1</button>
-              <button type="button" class="stage-btn" data-stage="2" role="tab" aria-selected="false">S2</button>
-              <button type="button" class="stage-btn" data-stage="3" role="tab" aria-selected="false">S3</button>
-              <button type="button" class="stage-btn" data-stage="4" role="tab" aria-selected="false">S4a</button>
-              <button type="button" class="stage-btn is-active" data-stage="5" role="tab" aria-selected="true">S4</button>
-            </div>
-
-            <div class="stage-readout" id="stageReadout" aria-live="polite">
-              <div class="stage-readout-top">
-                <strong id="stageName">S4 &mdash; Warmup EMA (0.995) + ValNLL Logit De-bias</strong>
-                <span class="stage-delta" id="stageDelta">+14.26 Ma-F1 vs S0</span>
-              </div>
-              <p id="stageDesc">1-parameter Bayes prior adjustment (&beta;* = 0.657 fit on val_2020, 0 ms overhead) cuts 209 false positives vs raw S4a (McNemar p &lt; 10&supmin;&sup5;) and shrinks ECE by 44.2%.</p>
-              <div class="stage-nums">
-                <div><span>MACRO-F1</span><strong id="stMacro">60.98</strong></div>
-                <div><span>MICRO-F1</span><strong id="stMicro">73.46</strong></div>
-                <div><span>TAIL-7 F1</span><strong id="stTail">55.47</strong></div>
-                <div><span>EXACT MATCH</span><strong id="stEm">50.09%</strong></div>
-                <div><span>MICRO ECE</span><strong id="stEce">0.0116</strong></div>
-                <div><span>T4 LATENCY</span><strong id="stMs">1.83 ms</strong></div>
+              <div class="arch-strip caption-5 mono">
+                <span>React UI</span>
+                <span>&rarr;</span>
+                <span>FastAPI</span>
+                <span>&rarr;</span>
+                <span>LangGraph</span>
+                <span>&rarr;</span>
+                <span>PostgreSQL</span>
+                <span>&rarr;</span>
+                <span>Docker</span>
               </div>
             </div>
-          </div>
-
-        </article>
+          </article>
+        </div>
 
         <!-- SECONDARY COMPACT SYSTEMS GRID -->
-        <div class="sub-grid">
-          <article class="sub-card spotlight reveal" data-tilt data-tracks="ml backend">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 04</span>
-              <span class="tag tag-accent">VAMIM &rsquo;26 &middot; TOP 20</span>
-              <span class="case-year">2026</span>
-            </div>
-            <h3 class="sub-title">MedBridge ActiveWard</h3>
-            <p class="sub-desc">
-              Team clinical forecasting prototype (VAMIM 2026 Track 3). Blind cross-hospital evaluation on untouched <strong>Hospital B (20K patients, 761,995h, PhysioNet 2019)</strong> at <strong>92.4% ward missingness</strong>: LightGBM + PyTorch causal GRU (MC-Dropout) with Split Conformal 90% bands, CKD-EPI eGFR/KDIGO safety checks, and offline FastAPI UI.
-            </p>
-            <div class="sub-metrics">
-              <div><strong data-count="0.7649" data-decimals="4">0.7649</strong><span>Blind AUROC</span></div>
-              <div><strong data-count="0.2620" data-decimals="4">0.2620</strong><span>Utility (vs 0.044)</span></div>
-              <div><strong data-count="37.0" data-decimals="1" data-suffix="h">37.0h</strong><span>Median Lead</span></div>
+        <div class="sub-grid" id="subGrid">
+          <article class="sub-card reveal" data-tracks="ml backend">
+            <div style="display: flex; flex-direction: column; gap: var(--sp-200);">
+              <div class="case-meta">
+                <span class="caption-5 mono">PRJ 04</span>
+                <span class="pill-badge pill-badge-signal caption-4 mono">VAMIM 2026 &middot; Team Top 20</span>
+              </div>
+              <h3 class="heading-6">Sparse Observation Sepsis Forecasting</h3>
+              <p class="body-6">
+                Team research prototype (MedBridge ActiveWard). Simulated general ward sparsity (92.4% missingness) on PhysioNet 2019 ICU data; trained on Hospital A (20,336 patients) and evaluated under hospital held out cross site evaluation on Hospital B (20,000 patients, 5.71% sepsis prevalence). LightGBM + PyTorch causal GRU with nominal 90% Split Conformal intervals. Not clinically validated.
+              </p>
+              <div class="sub-metrics">
+                <div><strong class="title-4 mono">0.7649</strong><span class="caption-5">AUROC</span></div>
+                <div><strong class="title-4 mono">0.0719</strong><span class="caption-5">AUPRC vs 0.026</span></div>
+                <div><strong class="title-4 mono">0.2620</strong><span class="caption-5">Utility (37h lead)</span></div>
+              </div>
             </div>
             <div class="case-footer">
               <ul class="tech-list">
-                <li>PyTorch GRU</li>
-                <li>LightGBM</li>
-                <li>Conformal 90%</li>
-                <li>FastAPI</li>
+                <li class="caption-5 mono">PyTorch GRU</li>
+                <li class="caption-5 mono">LightGBM</li>
+                <li class="caption-5 mono">FastAPI</li>
               </ul>
-              <span class="lt-link is-muted">Offline Prototype</span>
+              <span class="caption-5 mono">Offline prototype</span>
             </div>
           </article>
 
-          <article class="sub-card spotlight reveal" data-tilt data-tracks="vision ml">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 05</span>
-              <span class="tag">VISION / OCR</span>
-              <span class="case-year">2026</span>
-            </div>
-            <h3 class="sub-title">Vietnamese Handwritten Text Recognition</h3>
-            <p class="sub-desc">
-              Segmentation-free, variable-length Vietnamese line OCR using PyTorch CRNN (ResNet34 + BiLSTM) with CTC loss. Trained on <strong>~59K Viet-Handwriting-OCR-v2</strong> images using aspect-ratio-grouped batching to minimize padding waste, deployed with a Gradio inference interface.
-            </p>
-            <div class="sub-metrics">
-              <div><strong data-count="4.70" data-decimals="2" data-suffix="%">4.70%</strong><span>Val CER</span></div>
-              <div><strong data-count="14.37" data-decimals="2" data-suffix="%">14.37%</strong><span>Val WER</span></div>
-              <div><strong data-count="82.35" data-decimals="2" data-suffix="%">82.35%</strong><span>Diacritic F1</span></div>
+          <article class="sub-card reveal" data-tracks="vision ml">
+            <div style="display: flex; flex-direction: column; gap: var(--sp-200);">
+              <div class="case-meta">
+                <span class="caption-5 mono">PRJ 05</span>
+                <span class="pill-badge caption-4 mono">Vision &amp; OCR</span>
+              </div>
+              <h3 class="heading-6">Vietnamese Handwritten Text Recognition</h3>
+              <p class="body-6">
+                Segmentation free Vietnamese handwritten line OCR using PyTorch CRNN (ResNet34 + BiLSTM + CTC) with aspect ratio grouped batching to minimize padding overhead. Trained on roughly 59K Viet Handwriting OCR v2 samples with a Gradio inference demo. Metrics reported on the validation split.
+              </p>
+              <div class="sub-metrics">
+                <div><strong class="title-4 mono">4.70%</strong><span class="caption-5">Val CER</span></div>
+                <div><strong class="title-4 mono">14.37%</strong><span class="caption-5">Val WER</span></div>
+                <div><strong class="title-4 mono">82.35%</strong><span class="caption-5">Diacritic F1</span></div>
+              </div>
             </div>
             <div class="case-footer">
               <ul class="tech-list">
-                <li>PyTorch</li>
-                <li>ResNet34</li>
-                <li>BiLSTM + CTC</li>
-                <li>Gradio</li>
+                <li class="caption-5 mono">PyTorch</li>
+                <li class="caption-5 mono">ResNet34</li>
+                <li class="caption-5 mono">BiLSTM + CTC</li>
               </ul>
-              <a href="https://github.com/cakho6179/vietnamese-ocr-hw" class="ext-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              <a href="https://github.com/cakho6179/vietnamese-ocr-hw" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="64" y1="192" x2="192" y2="64"/>
+                  <polyline points="88 64 192 64 192 168"/>
+                </svg>
+              </a>
             </div>
           </article>
 
-          <article class="sub-card spotlight reveal" data-tilt data-tracks="llm backend">
-            <div class="case-meta">
-              <span class="case-id">PRJ &mdash; 06</span>
-              <span class="tag">GRAPH RAG</span>
-              <span class="case-year">2025</span>
-            </div>
-            <h3 class="sub-title">RagLaw &mdash; Agentic Legal RAG Chatbot</h3>
-            <p class="sub-desc">
-              Vietnamese legal Q&amp;A system driven by a stateful LangGraph LLM router sending each query to dense vector search, knowledge-graph traversal, or direct generation. Uses history-aware query rewriting to turn multi-turn follow-ups into standalone queries.
-            </p>
-            <div class="sub-flow" aria-label="Retrieval components">
-              <span>BGE-M3 &rarr; Qdrant</span>
-              <span>NetworkX Law Graph</span>
-              <span>FastAPI + React</span>
+          <article class="sub-card reveal" data-tracks="llm backend">
+            <div style="display: flex; flex-direction: column; gap: var(--sp-200);">
+              <div class="case-meta">
+                <span class="caption-5 mono">PRJ 06</span>
+                <span class="pill-badge caption-4 mono">Graph RAG</span>
+              </div>
+              <h3 class="heading-6">RagLaw Legal Assistant</h3>
+              <p class="body-6">
+                Vietnamese legal question answering system driven by a stateful LangGraph router dispatching each query to Qdrant dense vector search (BGE-M3 embeddings), NetworkX law reference graph traversal, or direct generation, with history aware query rewriting served via FastAPI and React.
+              </p>
+              <div class="sub-metrics">
+                <div><strong class="title-4 mono">BGE-M3</strong><span class="caption-5">Qdrant index</span></div>
+                <div><strong class="title-4 mono">NetworkX</strong><span class="caption-5">Citation graph</span></div>
+                <div><strong class="title-4 mono">FastAPI</strong><span class="caption-5">React client</span></div>
+              </div>
             </div>
             <div class="case-footer">
               <ul class="tech-list">
-                <li>LangGraph</li>
-                <li>Qdrant</li>
-                <li>BGE-M3</li>
-                <li>NetworkX</li>
+                <li class="caption-5 mono">LangGraph</li>
+                <li class="caption-5 mono">Qdrant</li>
+                <li class="caption-5 mono">NetworkX</li>
               </ul>
-              <a href="https://github.com/cakho6179/RagLaw" class="ext-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+              <a href="https://github.com/cakho6179/RagLaw" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">
+                <span>GitHub</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="64" y1="192" x2="192" y2="64"/>
+                  <polyline points="88 64 192 64 192 168"/>
+                </svg>
+              </a>
             </div>
           </article>
+        </div>
+
+        <!-- B9 Composed Empty Filter State -->
+        <div class="empty-state" id="emptyFilterState" hidden>
+          <p class="title-2">No projects match this filter.</p>
+          <p class="body-6">Reset the filter to view all six verified engineering and research builds.</p>
+          <button type="button" class="btn btn-secondary button-sm" id="resetFilterBtn">Show all projects</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 03 / ACHIEVEMENTS ==================== -->
+    <!-- ==================== 03 / ACHIEVEMENTS & BACKGROUND ==================== -->
     <section class="band" id="achievements">
       <div class="shell">
         <div class="band-head reveal">
-          <span class="band-index">03 / ACHIEVEMENTS</span>
-          <span class="band-note">COMPETITIONS &amp; GLOBAL RANKINGS</span>
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>03 / ACHIEVEMENTS &amp; EDUCATION</span>
+          </div>
+          <span class="caption-5 mono">Team vs individual attribution clearly labeled</span>
         </div>
 
-        <h2 class="section-heading reveal">External proof under <em>blind evaluation</em>.</h2>
+        <h2 class="heading-3 reveal">External standings under held out evaluation.</h2>
 
-        <ol class="ledger-table reveal">
-          <li class="lt-row">
-            <span class="lt-year">2026</span>
-            <div class="lt-main">
-              <span class="lt-title">Road to AI 2026 (AI Guru)</span>
-              <span class="lt-org">Team B&#x103;ng C&aacute; Kh&ocirc; &middot; Multilingual Medical IR (ViBioMIR)</span>
+        <ol class="ledger-list reveal">
+          <li class="ledger-item">
+            <span class="caption-4 mono" style="color: var(--ink-muted);">2026</span>
+            <div class="ledger-main">
+              <span class="title-3">Road to AI 2026 (AI Guru)</span>
+              <span class="caption-2">Stage 3 Finalist &middot; Team B&#x103;ng C&aacute; Kh&ocirc; (ViBioMIR)</span>
             </div>
-            <span class="lt-award">Stage 3 Finalist</span>
-            <span class="lt-pct">Top 10</span>
-            <a href="https://github.com/cakho6179/vibiomir" class="lt-link" target="_blank" rel="noopener noreferrer">GitHub &#8599;</a>
+            <span class="caption-3 mono medal-signal">Team Top 10</span>
+            <span class="caption-5 mono">0.3374 Priv F2</span>
+            <a href="https://github.com/cakho6179/vibiomir" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
-          <li class="lt-row">
-            <span class="lt-year">2026</span>
-            <div class="lt-main">
-              <span class="lt-title">VAMIM 2026 &mdash; Track 3 (MedTech Innovation: BUILD)</span>
-              <span class="lt-org">Team &middot; MedBridge ActiveWard</span>
+          <li class="ledger-item">
+            <span class="caption-4 mono" style="color: var(--ink-muted);">2025</span>
+            <div class="ledger-main">
+              <span class="title-3">NeurIPS 2025 Open Polymer Prediction Challenge (Kaggle)</span>
+              <span class="caption-2">Individual medal &middot; RDKit SMILES &amp; PyTorch</span>
             </div>
-            <span class="lt-award">Finalist</span>
-            <span class="lt-pct">Top 20</span>
-            <span class="lt-link is-muted">&mdash;</span>
+            <span class="caption-3 mono medal-silver">Silver &middot; 55 / 2,240</span>
+            <span class="caption-5 mono">Top 2.5%</span>
+            <a href="https://www.kaggle.com/certification/competitions/snnguynvnk19hl/neurips-open-polymer-prediction-2025" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">Certificate</a>
           </li>
-          <li class="lt-row">
-            <span class="lt-year">2025</span>
-            <div class="lt-main">
-              <span class="lt-title">NeurIPS &mdash; Open Polymer Prediction Challenge</span>
-              <span class="lt-org">Kaggle &middot; RDKit SMILES &amp; PyTorch</span>
+          <li class="ledger-item">
+            <span class="caption-4 mono" style="color: var(--ink-muted);">2026</span>
+            <div class="ledger-main">
+              <span class="title-3">VAMIM 2026 Track 3 (MedTech Innovation: BUILD)</span>
+              <span class="caption-2">Team prototype &middot; MedBridge ActiveWard</span>
             </div>
-            <span class="lt-award medal-silver">Silver &middot; 55 / 2,240</span>
-            <span class="lt-pct">Top 2.5%</span>
-            <a href="https://www.kaggle.com/certification/competitions/snnguynvnk19hl/neurips-open-polymer-prediction-2025" class="lt-link" target="_blank" rel="noopener noreferrer">Certificate &#8599;</a>
+            <span class="caption-3 mono medal-signal">Team Top 20</span>
+            <span class="caption-5 mono">Finalist</span>
+            <span class="caption-5 mono">Offline</span>
           </li>
-          <li class="lt-row">
-            <span class="lt-year">2025</span>
-            <div class="lt-main">
-              <span class="lt-title">NeurIPS &mdash; Google Code Golf Championship</span>
-              <span class="lt-org">Kaggle &middot; Algorithms &amp; Python Internals</span>
+          <li class="ledger-item">
+            <span class="caption-4 mono" style="color: var(--ink-muted);">2025</span>
+            <div class="ledger-main">
+              <span class="title-3">NeurIPS 2025 Google Code Golf Championship (Kaggle)</span>
+              <span class="caption-2">Individual medal &middot; Algorithms &amp; Python internals</span>
             </div>
-            <span class="lt-award medal-bronze">Bronze &middot; 106 / 1,142</span>
-            <span class="lt-pct">Top 9.3%</span>
-            <a href="https://www.kaggle.com/certification/competitions/snnguynvnk19hl/google-code-golf-2025" class="lt-link" target="_blank" rel="noopener noreferrer">Certificate &#8599;</a>
+            <span class="caption-3 mono medal-bronze">Bronze &middot; 106 / 1,142</span>
+            <span class="caption-5 mono">Top 9.3%</span>
+            <a href="https://www.kaggle.com/certification/competitions/snnguynvnk19hl/google-code-golf-2025" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">Certificate</a>
           </li>
-          <li class="lt-row">
-            <span class="lt-year">2024&ndash;</span>
-            <div class="lt-main">
-              <span class="lt-title">Kaggle 2&times; Expert &mdash; Competitions &amp; Notebooks</span>
-              <span class="lt-org">Competitions 1,249 / 204,576 &middot; Notebooks 394 / 59,475</span>
+          <li class="ledger-item">
+            <span class="caption-4 mono" style="color: var(--ink-muted);">2024+</span>
+            <div class="ledger-main">
+              <span class="title-3">Kaggle 2&times; Expert (Competitions &amp; Notebooks)</span>
+              <span class="caption-2">Rank 1,249 / 204,576 Competitions &middot; 394 / 59,475 Notebooks (Nov 2026 snapshot)</span>
             </div>
-            <span class="lt-award medal-expert">Dual Expert</span>
-            <span class="lt-pct">Top 1%</span>
-            <a href="https://www.kaggle.com/snnguynvnk19hl" class="lt-link" target="_blank" rel="noopener noreferrer">Profile &#8599;</a>
+            <span class="caption-3 mono medal-signal">Dual Expert</span>
+            <span class="caption-5 mono">Top 0.6% / 0.7%</span>
+            <a href="https://www.kaggle.com/snnguynvnk19hl" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">Profile</a>
           </li>
         </ol>
-      </div>
-    </section>
 
-    <!-- ==================== EDUCATION & COMMUNITY ==================== -->
-    <section class="band band-compact" id="background">
-      <div class="shell">
-        <div class="split-2 reveal">
-          <div class="split-block">
-            <span class="band-index">EDUCATION</span>
-            <h3 class="split-title">FPT University</h3>
-            <p class="split-sub">Bachelor of Engineering in Artificial Intelligence</p>
-            <p class="split-meta">Hanoi, Vietnam &middot; Sep 2023 &ndash; Present</p>
+        <div class="split-2 reveal" id="background">
+          <div class="info-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">EDUCATION</span>
+            <h3 class="heading-5">FPT University</h3>
+            <p class="body-5">Bachelor of Engineering in Artificial Intelligence</p>
+            <p class="caption-2 mono">Hanoi, Vietnam &middot; Sep 2023 to Present</p>
           </div>
-          <div class="split-block">
-            <span class="band-index">COMMUNITY &amp; ACTIVITIES</span>
-            <h3 class="split-title">FPTU Data Science Club</h3>
-            <p class="split-sub">Core Member &middot; Sep 2024 &ndash; Sep 2025</p>
-            <p class="split-body">Delivered a hands-on Python, SQL, and Machine Learning curriculum for <strong>30+ club members</strong> and organized monthly research seminars on LLMs, RAG architectures, and computer vision with guest speakers.</p>
+          <div class="info-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">COMMUNITY &amp; ACTIVITIES</span>
+            <h3 class="heading-5">FPTU Data Science Club</h3>
+            <p class="body-5">Core Member &middot; Sep 2024 to Sep 2025</p>
+            <p class="body-6">Designed and delivered hands on Python, SQL, and Machine Learning workshops for 30+ club members and organized monthly seminars on LLMs, retrieval systems, and computer vision.</p>
           </div>
         </div>
       </div>
@@ -685,107 +888,247 @@
     <section class="band" id="stack">
       <div class="shell">
         <div class="band-head reveal">
-          <span class="band-index">04 / TECHNICAL STACK</span>
-          <span class="band-note">NO PERCENTAGE BARS &mdash; EVERY TOOL BACKED BY SHIPPED WORK</span>
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>04 / TECHNICAL STACK</span>
+          </div>
+          <span class="caption-5 mono">Every listed tool traces directly to repository code</span>
         </div>
 
         <div class="stack-grid reveal">
-          <div class="stack-col">
-            <span class="stack-num">A</span>
-            <h3>LLM, IR &amp; Agents</h3>
-            <p class="stack-proof">Proven in ViBioMIR, ITSS, RagLaw</p>
-            <ul>
-              <li>Cross-Lingual IR (1.19M Docs, RRF)</li>
-              <li>BGE-M3 (Dense, Sparse &amp; ColBERT)</li>
-              <li>bge-reranker-v2-m3 &amp; Qwen3.5-9B</li>
-              <li>LangGraph (stateful routing &amp; HITL)</li>
+          <div class="stack-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">01</span>
+            <h3 class="heading-6">LLM &amp; Retrieval</h3>
+            <p class="caption-5">ViBioMIR, ITSS, RagLaw</p>
+            <ul class="body-6">
+              <li>RAG &amp; Hybrid Search (BM25 + Dense)</li>
+              <li>Reciprocal Rank Fusion &amp; Reranking</li>
+              <li>BGE-M3 &amp; ColBERT Retrieval</li>
+              <li>LangGraph Stateful Workflows &amp; HITL</li>
               <li>Qdrant Vector DB &amp; NetworkX Graphs</li>
-              <li>MinerU PDF Parsing &amp; Prompt Eng.</li>
             </ul>
           </div>
-          <div class="stack-col">
-            <span class="stack-num">B</span>
-            <h3>ML, DL &amp; Vision</h3>
-            <p class="stack-proof">Proven in ActiveWard, Pure BERT, HTR OCR</p>
-            <ul>
+
+          <div class="stack-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">02</span>
+            <h3 class="heading-6">ML, DL &amp; Vision</h3>
+            <p class="caption-5">ActiveWard, Pure BERT, HTR OCR</p>
+            <ul class="body-6">
               <li>PyTorch &amp; Hugging Face Transformers</li>
               <li>XGBoost, LightGBM &amp; scikit-learn</li>
-              <li>Causal GRU (MC-Dropout) &amp; Time Series</li>
-              <li>CNN (ResNet34), RNN (BiLSTM), CTC</li>
-              <li>Ordinal Regression &amp; LLRD / EMA</li>
-              <li>RDKit (SMILES / Polymer ML)</li>
+              <li>Causal GRU &amp; Missing Data Modeling</li>
+              <li>ResNet34 + BiLSTM + CTC OCR</li>
+              <li>Ordinal Regression &amp; Warmup EMA</li>
             </ul>
           </div>
-          <div class="stack-col">
-            <span class="stack-num">C</span>
-            <h3>Evaluation &amp; Rigor</h3>
-            <p class="stack-proof">Proven in ViBioMIR, Pure BERT, ActiveWard</p>
-            <ul>
-              <li>Expected-F2 Adaptive Cutoff Opt.</li>
-              <li>Split Conformal 90% &amp; Blind Validation</li>
-              <li>ValNLL Bayes De-bias &amp; Platt ECE</li>
-              <li>5-Seed t-Test, McNemar &amp; Bootstrap CI</li>
-              <li>Selective Prediction &amp; Noise Audits</li>
-              <li>Byte-Exact SHA-256 Reproducibility</li>
+
+          <div class="stack-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">03</span>
+            <h3 class="heading-6">Evaluation &amp; Rigor</h3>
+            <p class="caption-5">ViBioMIR, Pure BERT, ActiveWard</p>
+            <ul class="body-6">
+              <li>5 Seed Paired t Test &amp; Bootstrap CI</li>
+              <li>Validation NLL &amp; Platt Calibration</li>
+              <li>Expected F2 Depth Optimization</li>
+              <li>Cross Site Eval &amp; Nominal Conformal</li>
+              <li>SHA256 Reproducibility Checks</li>
             </ul>
           </div>
-          <div class="stack-col">
-            <span class="stack-num">D</span>
-            <h3>Languages &amp; Deployment</h3>
-            <p class="stack-proof">Proven in ITSS, ViBioMIR, Pure BERT, ActiveWard</p>
-            <ul>
+
+          <div class="stack-card">
+            <span class="caption-3 mono" style="color: var(--ink-muted);">04</span>
+            <h3 class="heading-6">Serving &amp; Backend</h3>
+            <p class="caption-5">ITSS, Pure BERT, ViBioMIR</p>
+            <ul class="body-6">
               <li>Python &amp; SQL (pandas, NumPy)</li>
+              <li>ONNX Runtime (FP32 / INT8 Audits)</li>
               <li>FastAPI &amp; PostgreSQL</li>
-              <li>Docker, ONNX Runtime &amp; Railway</li>
-              <li>Prometheus /metrics &amp; GitHub CI</li>
-              <li>React &amp; Gradio Interfaces</li>
-              <li>pytest Pure-CPU Unit Testing</li>
+              <li>Docker &amp; Linux Environments</li>
+              <li>pytest, Git &amp; GitHub Actions</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 05 / CONTACT ==================== -->
-    <section class="band contact-band" id="contact">
-      <div class="contact-bg" aria-hidden="true">
-        <picture>
-          <source srcset="assets/img/prism-refraction.webp" type="image/webp">
-          <img src="assets/img/prism-refraction.jpg" alt="" width="1344" height="756" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="shell reveal">
-        <span class="band-index">05 / CONTACT</span>
-        <h2 class="contact-headline">
-          Let&rsquo;s build something <em>measurable</em><span class="accent-mark">.</span>
-        </h2>
-        <div class="contact-row">
-          <a href="mailto:dzson231@gmail.com" class="contact-email">dzson231@gmail.com</a>
-          <div class="contact-controls">
-            <button type="button" class="btn btn-primary copy-email-btn" data-magnetic data-email="dzson231@gmail.com">
-              <span>Copy Email</span>
-            </button>
-            <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-ghost" data-magnetic target="_blank" rel="noopener noreferrer">Resume &#8599;</a>
-            <a href="tel:+84987209198" class="btn btn-ghost">(+84) 987 209 198</a>
+    <!-- ==================== 05 / TECHNICAL REVIEW FAQ (A2 + A7) ==================== -->
+    <section class="band band-warm" id="faq">
+      <div class="shell">
+        <div class="band-head reveal">
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>05 / TECHNICAL REVIEW FAQ</span>
           </div>
+          <span class="caption-5 mono">Direct answers on scope, baselines, and limitations</span>
+        </div>
+
+        <h2 class="heading-3 reveal">Questions interviewers usually ask first.</h2>
+
+        <div class="faq-grid reveal">
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>Is the Pure BERT FastAPI service running live in the cloud?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              No. It is a local CPU FastAPI inference API with a <code>Dockerfile</code> running ONNX Runtime without a PyTorch runtime dependency. Exported model weights are mounted separately, the route field outputs a JSON deferral flag (<code>auto</code> or <code>defer_to_llm</code>) without calling an external LLM, and the test suite has 16 unit tests (12 cleaner, 4 API contract tests).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>Why did you reject dynamic INT8 quantization on Pure BERT?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              Dynamic PTQ INT8 collapsed Macro F1 from 60.98 to 37.50 on <code>test_2021</code> (mean absolute logit drift 1.18) due to activation outliers in fine tuned BERT feed forward layers. Enforcing a quality gate kept numerically faithful ONNX FP32 (max logit difference 1.3&times;10<sup>&minus;5</sup>) with a 1.20x CPU speedup at batch size 1 on 4 threads.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>What exactly does 34.5 ms mean latency in ITSS Service Desk measure?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              It measures mean decision latency along the deterministic rule based fast path in offline first mode, not remote LLM API round trip time. High severity or ambiguous cases escalate to LLM fallback and human approval in the React dashboard.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>How was MedBridge ActiveWard evaluated across hospitals?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              We simulated general ward observation sparsity (92.4% missingness) on PhysioNet 2019 ICU data, trained on Hospital A (20,336 patients), and ran hospital held out cross site evaluation on untouched Hospital B (20,000 patients, 5.71% sepsis prevalence). Under the same protocol, ActiveWard reached 0.0719 AUPRC and 0.2620 Utility versus NEWS2 at 0.0262 AUPRC and 0.0443 Utility.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>How does ViBioMIR decide how many documents to retrieve per query?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              Because the competition metric weights recall 4x over precision (mean Doc/Chunk F2), a fixed top K cutoff underperforms. We calibrated a 14 parameter logistic relevance model on aggregate public precision, recall, and F2 (no pairwise labels) to pick the per query depth maximizing expected F2.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="title-3">
+              <span>What roles and working arrangements are you currently open to?</span>
+              <svg class="faq-plus" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" aria-hidden="true">
+                <line x1="40" y1="128" x2="216" y2="128"/><line x1="128" y1="40" x2="128" y2="216"/>
+              </svg>
+            </summary>
+            <p class="faq-answer body-6">
+              Open to full time onsite AI Engineer, Machine Learning Engineer, and Applied Research Intern or Fresher roles in Hanoi, as well as remote engineering collaborations. Full 1 page and 2 page Technical Hiring Edition CVs are available upon request.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 / FINAL CTA & CONTACT (A2 + B9/B10) ==================== -->
+    <section class="band" id="contact">
+      <div class="shell">
+        <div class="band-head reveal">
+          <div class="band-kicker caption-3 mono">
+            <span class="band-kicker-dot" aria-hidden="true"></span>
+            <span>06 / CONTACT</span>
+          </div>
+          <span class="caption-5 mono">Direct response from Hanoi, ICT +07</span>
+        </div>
+
+        <div class="contact-grid reveal">
+          <div class="contact-copy">
+            <h2 class="heading-2 hero-headline">
+              Let us build systems<br>
+              that hold up under review.
+            </h2>
+            <p class="body-3">
+              Download the latest verified resume PDF, review the open repositories on GitHub, or send a direct note regarding AI Engineering, Machine Learning, or Applied Research roles.
+            </p>
+            <div class="contact-actions">
+              <a href="assets/cv/NguyenVanSon_Resume.pdf" class="btn btn-primary button-md" target="_blank" rel="noopener noreferrer">
+                <span>Download resume PDF</span>
+                <svg class="icon" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="128" y1="40" x2="128" y2="160"/>
+                  <polyline points="80 112 128 160 176 112"/>
+                  <path d="M216,152v48a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V152"/>
+                </svg>
+              </a>
+              <button type="button" class="btn btn-secondary button-md copy-email-btn" data-email="dzson231@gmail.com">
+                <span>Copy email</span>
+              </button>
+              <a href="tel:+84987209198" class="btn btn-ghost button-md mono">+84 987 209 198</a>
+            </div>
+          </div>
+
+          <!-- B9 & B10 Client-Side Validated Quick Message Composer -->
+          <form class="contact-form" id="contactForm" novalidate aria-label="Direct email message composer">
+            <div class="field">
+              <label class="title-4" for="senderName">Your name</label>
+              <input class="body-6" id="senderName" name="name" type="text" autocomplete="name" placeholder="Minh Tran" required aria-describedby="nameError">
+              <span class="caption-5 field-error" id="nameError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="title-4" for="senderEmail">Work email</label>
+              <input class="body-6" id="senderEmail" name="email" type="email" autocomplete="email" placeholder="minh.tran@company.com" required aria-describedby="emailError">
+              <span class="caption-5 field-error" id="emailError" role="alert"></span>
+            </div>
+            <div class="field">
+              <label class="title-4" for="senderMessage">Role or message</label>
+              <textarea class="body-6" id="senderMessage" name="message" rows="3" placeholder="Sharing details for an AI Engineer role in Hanoi..." required aria-describedby="messageError"></textarea>
+              <span class="caption-5 field-error" id="messageError" role="alert"></span>
+            </div>
+            <button type="submit" class="btn btn-primary button-md">Compose email draft</button>
+            <p class="caption-4 form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- ==================== FOOTER & B10 LEGAL DISCLOSURE ==================== -->
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>&copy; <span id="year">2026</span> Nguyen Van Son (NOS) &middot; Hanoi, Vietnam</span>
-      <div class="footer-links">
-        <a href="https://github.com/cakho6179" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" rel="noopener noreferrer">Kaggle</a>
-        <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="#top">Back to top &uarr;</a>
+    <div class="shell">
+      <div class="footer-top">
+        <div>
+          <p class="title-4">Nguyen Van Son (NOS)</p>
+          <p class="caption-5">Hanoi, Vietnam &middot; &copy; <span id="year">2026</span></p>
+        </div>
+        <div class="footer-links caption-4">
+          <a href="https://github.com/cakho6179" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.kaggle.com/snnguynvnk19hl" target="_blank" rel="noopener noreferrer">Kaggle</a>
+          <a href="https://www.linkedin.com/in/s%C6%A1n-nguy%E1%BB%85n-v%C4%83n-4970012b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="v2/">Pelagic 3D V2</a>
+          <button type="button" id="privacyToggle" aria-expanded="false" aria-controls="legalDisclosure">Privacy &amp; terms</button>
+          <a href="#hero">Back to top</a>
+        </div>
+      </div>
+
+      <div class="legal-box" id="legalDisclosure" hidden>
+        <p class="title-4">Privacy notice &amp; terms</p>
+        <p class="body-6">
+          This static portfolio is hosted on GitHub Pages and sets zero cookies, analytics scripts, or third party trackers. The message composer validates fields locally in your browser and prepares a standard mailto draft without storing or transmitting personal data to any backend server. Project metrics reflect documented repository experiments; clinical prototypes are strictly research demos and not cleared medical devices.
+        </p>
       </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="toast caption-4" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script src="script.js" defer></script>
 </body>
 </html>

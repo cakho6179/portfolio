@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found | Nguyen Van Son</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: #000000;
+      color: #FFFFFF;
+      font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 520px;
+      width: 100%;
+      background-color: #181818;
+      border: 1px solid #313131;
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .code {
+      font-family: "Geist Mono", ui-monospace, monospace;
+      font-size: 12px;
+      line-height: 16px;
+      color: #9B9B9B;
+      margin: 0;
+    }
+    h1 {
+      font-size: 36px;
+      line-height: 40px;
+      font-weight: 600;
+      margin: 0;
+      text-wrap: balance;
+      background-image: linear-gradient(90deg, #FFFFFF 0%, #9B9B9B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p {
+      font-size: 16px;
+      line-height: 24px;
+      color: #D4D4D8;
+      margin: 0;
+      text-wrap: pretty;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    a:active { transform: scale(0.98); }
+    a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 2px; }
+    .primary { background-color: #FFFFFF; color: #000000; }
+    .primary:hover { opacity: 0.9; }
+    .secondary { background-color: #1F1F1F; color: #FFFFFF; border: 1px solid #313131; }
+    .secondary:hover { background-color: #272727; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="code">ERROR 404</p>
+    <h1>This page does not exist.</h1>
+    <p>The link may have moved or been typed incorrectly. Return to the main portfolio or open the Pelagic 3D edition.</p>
+    <div class="actions">
+      <a class="primary" href="/portfolio/">Back to portfolio</a>
+      <a class="secondary" href="/portfolio/v2/">Open Pelagic 3D V2</a>
+    </div>
+  </main>
+</body>
+</html>

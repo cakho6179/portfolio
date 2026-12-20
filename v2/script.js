@@ -22,9 +22,9 @@
     },
     {
       code: "GATE 02 / HYBRID ROUTING",
-      pill: "MEAN: 34.5 MS · 100% P1",
-      heading: "Rule-Based Fast Path + Offline-First LLM Triage",
-      body: "High-precision deterministic rules classify urgent patterns immediately without waiting on remote inference, falling back to structured LLM reasoning (and offline-safe defaults) with Platt-calibrated confidence scores. Reaches 100% P1 recall and 98.3% routing accuracy.",
+      pill: "34.5 MS RULE FAST PATH",
+      heading: "Deterministic Rule Fast Path & Offline-First Fallback",
+      body: "High-precision deterministic rules classify urgent patterns immediately (34.5 ms mean latency in offline-first mode), falling back to structured LLM reasoning with Platt-calibrated confidence scores. Reaches 100% P1 recall (zero missed cases) and 98.3% action-routing accuracy.",
       input: "sanitized_payload",
       output: "priority, route_action, p_cal",
     },
@@ -58,8 +58,8 @@
     {
       code: "STAGE 02 / CROSS-LINGUAL RETRIEVAL",
       pill: "RECALL@5K: 0.7317 → 0.936",
-      heading: "Qwen3.5-9B Query Framing & 12-List RRF Pool",
-      body: "Greedy decoding with open-weights Qwen3.5-9B produced 12,531 VI/ZH/EN query variants across 1,200 Vietnamese medical questions. Fused 4× BM25 indexes and 3,120,100 BGE-M3 dense vectors via RRF (k=60) into a 2,500-candidate pool (1,500 VI · 500 ZH · 500 EN), gaining +20.4 Recall@5000 points over Vietnamese-only retrieval.",
+      heading: "Qwen3.5-9B Query Expansion & Multilingual RRF",
+      body: "Greedy decoding with open-weight Qwen3.5-9B produced 12,531 VI/ZH/EN query variants across 1,200 Vietnamese medical questions. Fused four multilingual BM25 indexes (VI doc/section, ZH, EN) and 3.12M BGE-M3 passage embeddings via RRF (k=60) into a 2,500-candidate pool, gaining +20.4 document Recall@5000 points over Vietnamese-only retrieval.",
       input: "1,200 VI queries → 12,531 variants",
       output: "2,500 cross-lingual candidates/q",
     },
@@ -75,9 +75,9 @@
       code: "STAGE 04 / EXPECTED-F2 DEPTH & REPRO",
       pill: "1,200/1,200 · BYTE-EXACT SHA-256",
       heading: "Adaptive Per-Query Cutoff N_q = argmax E[F2]",
-      body: "Because F2 weights recall 4× over precision, a 14-parameter logit p(gold) calibrator (fit on aggregate public P/R/F2 across 27 runs, no pairwise labels) selects an optimal depth per query (mean 157.4 docs, 162.7 chunks), expanding greedy windows ≤ 4,500 chars around the top rr4 seed. Verified byte-exact submission.json SHA-256.",
+      body: "Calibrated a 14-parameter logistic relevance model (fit on aggregate public P/R/F2 across 27 runs, no pairwise labels) to choose per-query depth maximizing expected F2 (mean 157.4 docs, 162.7 chunks), expanding greedy windows <= 4,500 chars around the top rr4 seed. Verified byte-exact submission.json SHA-256.",
       input: "calibrated p(gold) per candidate",
-      output: "Pub 0.3484 · Priv 0.3374 FINAL",
+      output: "0.3374 Priv / 0.3484 Pub Mean F2",
     },
   ];
 
@@ -88,7 +88,7 @@
       name: "S0 — Baseline (BERT-base + BCE)",
       delta: "Reference · Ep 5",
       deltaNeutral: true,
-      desc: "Stock bert-base-uncased (109.7M params, 0 tweets pre-trained) with tanh BertPooler, uniform learning rate, and unweighted BCE loss.",
+      desc: "Stock bert-base-uncased (109.7M params, without additional tweet-domain pretraining) with tanh BertPooler, uniform learning rate, and unweighted BCE loss.",
       macro: 46.72,
       micro: 69.5,
       tail: 33.5,
@@ -692,6 +692,21 @@
 
   const rootStyle = document.documentElement.style;
   const heroEl = document.getElementById("hero");
+  const taglineEl = document.getElementById("taglineReveal");
+  const taglineWords = [];
+  if (taglineEl) {
+    const raw = (taglineEl.getAttribute("data-tagline") || taglineEl.textContent || "").trim();
+    taglineEl.textContent = "";
+    raw.split(/\s+/).forEach((word) => {
+      const span = document.createElement("span");
+      span.className = "tagline-word";
+      span.textContent = word;
+      if (reducedMotion) span.classList.add("is-lit");
+      taglineEl.appendChild(span);
+      taglineEl.appendChild(document.createTextNode(" "));
+      taglineWords.push(span);
+    });
+  }
   let scrollRaf = 0;
   let lastScrollY = window.scrollY;
   let scrollVelocity = 0;
@@ -716,6 +731,15 @@
           revealElement(el);
         }
       });
+    }
+
+    if (taglineEl && taglineWords.length && !reducedMotion) {
+      const rect = taglineEl.getBoundingClientRect();
+      const startY = window.innerHeight * 0.88;
+      const endY = window.innerHeight * 0.28;
+      const progress = Math.min(Math.max((startY - rect.top) / Math.max(startY - endY, 1), 0), 1);
+      const litCount = Math.round(progress * taglineWords.length);
+      taglineWords.forEach((w, i) => w.classList.toggle("is-lit", i < litCount));
     }
   }
   window.addEventListener("scroll", () => {
