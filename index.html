@@ -164,7 +164,7 @@
           <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
           <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
           <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ONNX FP32</b> Lossless CPU Serving</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ONNX FP32</b> CPU Inference API</span><span class="telemetry-sep">&#9670;</span>
           <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
           <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
           <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
@@ -176,7 +176,7 @@
           <span><b>3.12M</b> BGE-M3 Vectors</span><span class="telemetry-sep">&#9670;</span>
           <span><b>Recall@5K</b> 0.7317 &rarr; 0.936</span><span class="telemetry-sep">&#9670;</span>
           <span><b>5-Seed Paired t</b> p = 0.0036</span><span class="telemetry-sep">&#9670;</span>
-          <span><b>ONNX FP32</b> Lossless CPU Serving</span><span class="telemetry-sep">&#9670;</span>
+          <span><b>ONNX FP32</b> CPU Inference API</span><span class="telemetry-sep">&#9670;</span>
           <span><b>20K Hospital B</b> 0.7649 Blind AUROC</span><span class="telemetry-sep">&#9670;</span>
           <span><b>ITSS</b> 100% P1 Recall &middot; 34.5 ms</span><span class="telemetry-sep">&#9670;</span>
           <span><b>AI Guru &rsquo;26</b> Top 10</span><span class="telemetry-sep">&#9670;</span>
@@ -444,7 +444,7 @@
             <h3 class="case-title">Pure BERT Multi-Label Topic Benchmark</h3>
             <p class="case-subtitle">Data-First S0&rarr;S4 Study &amp; 6-Stage Error Analysis on tweet_topic_multi</p>
             <p class="case-desc">
-              Keeping a fixed <strong>109.7M-param bert-base-uncased</strong> (0 tweets pre-trained) on 19 topics and 7,410 temporally split tweets (2019&ndash;2020 &rarr; 2020&ndash;2021), validated 4 data-first fixes while rejecting 8+ weaker branches (ZLPR, FGM, TAPT, Last-4). Verified across <strong>5 matched seeds</strong> (<code>49.46 &rarr; 58.61&plusmn;1.42</code> Macro-F1, <em>p</em> = 0.0036, <em>d<sub>z</sub></em> = 2.74; 5-seed logit ensemble <strong>59.66 Ma-F1 / 72.69 Mi-F1 / 0.0128 ECE</strong>), audited a <strong>44.1%</strong> label-noise ceiling, and wrapped lossless <strong>ONNX Runtime FP32</strong> (<code>max |&Delta;logit| = 1.3e-5</code>, gating out 7+ dynamic PTQ-INT8 outlier-collapse variants) in a zero-PyTorch <strong>FastAPI + Docker</strong> selective-prediction service.
+              Keeping a fixed <strong>109.7M-param bert-base-uncased</strong> (without tweet-domain pretraining) on 19 topics and 7,410 temporally split tweets (2019&ndash;2020 &rarr; 2020&ndash;2021), validated 4 data-first fixes while rejecting 8+ weaker branches (ZLPR, FGM, TAPT, Last-4). Verified across <strong>5 matched seeds</strong> (<code>49.46 &rarr; 58.61&plusmn;1.42</code> Macro-F1, <em>p</em> = 0.0036, <em>d<sub>z</sub></em> = 2.74; 5-seed logit ensemble <strong>59.66 Macro-F1 / 72.69 Micro-F1 / 0.0128 ECE</strong>), and exported numerically faithful <strong>ONNX Runtime FP32</strong> (<code>max |&Delta;logit| = 1.3e-5</code>, rejecting dynamic PTQ-INT8 due to accuracy collapse) behind a local <strong>FastAPI</strong> inference API with a <code>Dockerfile</code> (no PyTorch runtime dependency).
             </p>
             <div class="kpi-grid kpi-grid-3">
               <div>
@@ -460,7 +460,7 @@
                 <span class="kpi-lbl">5-Seed Mean ECE</span>
               </div>
             </div>
-            <p class="case-footnote">Interactive chart shows bit-exact seed 42 ladder (46.72 &rarr; 60.98 Ma-F1, highest of 5 seeds: 57.52&ndash;60.98); iterative design referenced test_2021, so no SOTA claim is made. CPU FastAPI serves <code>auto</code> vs <code>defer_to_llm</code> + Prometheus <code>/metrics</code> (16 pytest unit tests).</p>
+            <p class="case-footnote">Interactive chart shows bit-exact seed 42 ladder (46.72 &rarr; 60.98 Ma-F1, highest of 5 seeds: 57.52&ndash;60.98); iterative design referenced test_2021, so no SOTA claim is made. Local FastAPI API + Dockerfile emits margin-based <code>auto</code>/<code>defer_to_llm</code> flags and Prometheus-format <code>/metrics</code> (16 unit tests: 12 cleaner, 4 API; not cloud-deployed).</p>
             <div class="case-footer">
               <ul class="tech-list" aria-label="Technologies used">
                 <li>PyTorch</li>
