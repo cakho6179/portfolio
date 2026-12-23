@@ -578,7 +578,7 @@
               </div>
 
               <p class="caption-5">
-                Exported numerically faithful ONNX FP32 (max |&Delta;logit| = 1.3&times;10<sup>&minus;5</sup>, 120.96 ms vs 144.78 ms PyTorch at batch size 1 on 4 CPU threads) after rejecting dynamic INT8 due to accuracy collapse. Built a local FastAPI inference API (ONNX Runtime, no PyTorch runtime dependency) with a <code>Dockerfile</code>, margin deferral flags (<code>auto</code> / <code>defer_to_llm</code>, no external LLM call), Prometheus format <code>/metrics</code>, and 16 unit tests (12 preprocessing, 4 API; not cloud deployed).
+                Exported ONNX FP32 (1.20x CPU speedup over PyTorch; rejected dynamic INT8 due to accuracy loss) behind a local FastAPI inference API with Docker configuration and unit tests (not cloud deployed; see FAQ for full details).
               </p>
 
               <div class="case-footer">

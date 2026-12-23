@@ -506,7 +506,7 @@
                 <span class="kpi-lbl">5-Seed Mean ECE</span>
               </div>
             </div>
-            <p class="case-footnote">Interactive chart shows bit-exact seed 42 ladder (46.72 &rarr; 60.98 Ma-F1, highest of 5 seeds: 57.52&ndash;60.98); iterative design referenced test_2021, so no SOTA claim is made. Local FastAPI API + Dockerfile emits margin-based <code>auto</code>/<code>defer_to_llm</code> flags and Prometheus-format <code>/metrics</code> (16 unit tests: 12 cleaner, 4 API; not cloud-deployed).</p>
+            <p class="case-footnote">Interactive chart shows seed 42 ladder (46.72 &rarr; 60.98 Macro F1, highest of 5 seeds). Exported ONNX FP32 (1.20x CPU speedup; rejected dynamic INT8) behind a local FastAPI inference API with Docker configuration and unit tests (not cloud deployed; see FAQ for details).</p>
             <div class="case-footer">
               <ul class="tech-list" aria-label="Technologies used">
                 <li>PyTorch</li>
