@@ -38,8 +38,8 @@
     },
     {
       code: "STAGE 04 / EXPECTED F2 DEPTH",
-      pill: "Byte exact SHA256 (1,200/1,200)",
-      heading: "Adaptive per query cutoff maximizing expected F2",
+      pill: "SHA-256 verified (1,200/1,200)",
+      heading: "Adaptive per-query cutoff maximizing expected F2",
       body: "Calibrated a 14 parameter logistic relevance model on aggregate public P/R/F2 across 27 submissions (no pairwise labels) to choose per query depth maximizing expected F2 (mean 157.4 docs, 162.7 chunks), expanding greedy windows up to 4,500 chars around the top rr4 seed.",
       input: "calibrated p(gold) per candidate",
       output: "0.3374 private / 0.3484 public F2",
@@ -58,8 +58,8 @@
     {
       code: "GATE 02 / HYBRID ROUTING",
       pill: "34.5 ms rule fast path",
-      heading: "Deterministic rule fast path and offline first fallback",
-      body: "High precision rules classify clear urgent patterns immediately (34.5 ms mean latency in offline first mode), escalating ambiguous cases to structured LLM reasoning with Platt calibrated confidence. Reached 98.3% action routing accuracy and 100% P1 recall on the benchmark.",
+      heading: "Deterministic rule fast path and LLM fallback",
+      body: "High-precision rules classify clear urgent patterns immediately (34.5 ms mean latency on the rule path), escalating ambiguous cases to structured LLM reasoning with Platt-calibrated confidence. Reached 98.3% action-routing accuracy and 100% P1 recall on the benchmark.",
       input: "sanitized_payload",
       output: "priority, route_action, p_cal",
     },

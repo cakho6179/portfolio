@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nguyen Van Son | AI Engineer, Applied Machine Learning &amp; Research</title>
-  <meta name="description" content="Nguyen Van Son (NOS), AI Engineering undergraduate at FPT University. ICAITech 2026 oral author, Road to AI 2026 Top 10, VAMIM 2026 Top 20, and Kaggle 2x Expert building multilingual retrieval, agentic workflows, and calibrated NLP systems.">
+  <meta name="description" content="Nguyen Van Son (NOS), AI Engineering undergraduate at FPT University. ICAITech 2026 oral author, Road to AI 2026 Team Top 10, VAMIM 2026 Team Top 20, and Kaggle 2x Expert building multilingual retrieval, LangGraph workflows, and calibrated NLP systems.">
   <meta name="author" content="Nguyen Van Son">
   <meta name="theme-color" content="#000000">
   <meta name="robots" content="index, follow">
@@ -56,7 +56,7 @@
             "name": "Is the Pure BERT FastAPI inference service deployed in the cloud?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. It is a local CPU FastAPI inference API with a Dockerfile and ONNX Runtime FP32 backend (no PyTorch runtime dependency). Exported ONNX model weights are mounted separately, the route field returns a margin based JSON deferral flag without calling an external LLM, and the suite contains 16 pytest unit tests (12 preprocessing, 4 API contract tests)."
+              "text": "No. It is a local CPU FastAPI inference API with a Dockerfile and ONNX Runtime FP32 backend (uses ONNX Runtime instead of PyTorch at inference time). Exported ONNX model weights are mounted separately, the route field returns a margin-based JSON deferral flag without calling an external LLM, and the suite contains 16 pytest unit tests (12 preprocessing, 4 API contract tests)."
             }
           },
           {
@@ -64,7 +64,7 @@
             "name": "Why was dynamic INT8 quantization rejected on Pure BERT?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Dynamic PTQ INT8 caused Macro F1 to collapse from 60.98 to 37.50 on test_2021 due to activation outliers in fine tuned BERT feed forward layers. ONNX Runtime FP32 preserved numerical parity (max absolute logit difference 1.3e-5) while delivering a 1.20x CPU speedup at batch size 1 on 4 threads."
+              "text": "Dynamic PTQ INT8 caused Macro F1 to collapse from 60.98 to 37.50 on test_2021 due to activation outliers in fine-tuned BERT feed-forward layers. ONNX Runtime FP32 stayed close to PyTorch logits (max absolute difference 1.3e-5) with a 1.20x CPU speedup at batch size 1 on 4 threads."
             }
           },
           {
@@ -72,7 +72,7 @@
             "name": "How was MedBridge ActiveWard evaluated without data leakage?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Models were trained on PhysioNet 2019 ICU Hospital A (20,336 patients) under simulated general ward observation sparsity (92.4% feature missingness) and evaluated under hospital held out cross site evaluation on untouched Hospital B (20,000 patients, 5.71% sepsis prevalence, 761,995 hourly rows)."
+              "text": "Models were trained on PhysioNet 2019 ICU Hospital A (20,336 patients) under simulated general-ward observation sparsity (92.4% feature missingness) and evaluated on held-out Hospital B (20,000 patients, 5.71% sepsis prevalence, 761,995 hourly rows)."
             }
           },
           {
@@ -80,7 +80,7 @@
             "name": "What does the 34.5 ms latency metric in ITSS Service Desk measure?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It measures mean routing latency on the deterministic rule based fast path in offline first mode, evaluated alongside a 60 case golden set and a 30 case held out set."
+              "text": "It measures mean routing latency on the deterministic rule-based fast path, evaluated alongside a 60-case golden set and a 30-case held-out set."
             }
           }
         ]
@@ -306,7 +306,7 @@
           </div>
           <div class="signal-item">
             <span class="title-2 mono">0.7649 AUROC</span>
-            <span class="caption-5">Hospital B cross site sparse ward eval</span>
+            <span class="caption-5">Held-out Hospital B sparse-ward eval</span>
           </div>
         </div>
       </div>
@@ -320,12 +320,12 @@
             <span class="band-kicker-dot" aria-hidden="true"></span>
             <span>01 / EXPERIENCE &amp; PUBLICATION</span>
           </div>
-          <span class="caption-5 mono">Enterprise internship and peer reviewed acceptance</span>
+          <span class="caption-5 mono">6-week internship and peer-reviewed acceptance</span>
         </div>
 
         <article class="pub-card reveal" style="margin-bottom: var(--sp-300);" id="experience">
           <div class="pub-meta">
-            <span class="pill-badge pill-badge-signal caption-3 mono">Enterprise internship</span>
+            <span class="pill-badge pill-badge-signal caption-3 mono">Internship</span>
             <div>
               <p class="body-5">VinSmart Future (Vingroup)</p>
               <p class="caption-2 mono" style="margin-top: var(--sp-50);">Hanoi, Vietnam &middot; 2026 (6 weeks)</p>
@@ -344,12 +344,12 @@
               AI Engineering Intern &middot; Vingroup AI Talent Training Program
             </h2>
             <p class="body-3">
-              Selected for and completed Vingroup's AI Talent Training Program (implemented in collaboration with VinUniversity, specializing in AI Products), followed by a 6 week enterprise internship at VinSmart Future under professional mentorship. Delivered two flagship engineering systems below: <strong>Pure BERT Topic Benchmark</strong> and <strong>ITSS Service Desk</strong>.
+              Selected for and completed Vingroup's AI Talent Training Program (implemented in collaboration with VinUniversity, AI Products track), followed by a 6-week internship at VinSmart Future. Built two projects during the internship: <strong>Pure BERT Topic Benchmark</strong> and <strong>ITSS Service Desk</strong>.
             </p>
             <div class="metric-row-3">
               <div class="metric-box">
                 <span class="heading-5 mono">6 weeks</span>
-                <span class="caption-5">Enterprise internship at VinSmart Future</span>
+                <span class="caption-5">Internship at VinSmart Future</span>
               </div>
               <div class="metric-box">
                 <span class="heading-5 mono">2 systems</span>
@@ -449,9 +449,9 @@
                 <span class="caption-5 mono">2026</span>
               </div>
               <h3 class="heading-4">ViBioMIR</h3>
-              <p class="title-3" style="color: var(--ink-muted);">Multilingual medical retrieval &amp; verbatim passage search &middot; AI Lead, Team B&#x103;ng C&aacute; Kh&ocirc;</p>
+              <p class="title-3" style="color: var(--ink-muted);">Multilingual medical retrieval &amp; verbatim passage search &middot; Team B&#x103;ng C&aacute; Kh&ocirc;</p>
               <p class="body-6">
-                Open weight, API independent multilingual retrieval system within a 15B parameter budget indexing <strong>1,192,673 VI/ZH/EN documents</strong> and <strong>3.12M BGE-M3 passage embeddings</strong> via an async SQLite resumable crawler. Fused four multilingual BM25 indexes (VI document, VI section, ZH, EN) with BGE-M3 dense retrieval via Reciprocal Rank Fusion, lifting document Recall@5000 across 1,200 Vietnamese queries from <code>0.7317</code> to <code>0.936</code>, then reranked with <code>bge-reranker-v2-m3</code> and BGE-M3 tri head scoring.
+                Open-weight multilingual retrieval system within a 15B parameter budget indexing <strong>1,192,673 VI/ZH/EN documents</strong> and <strong>3.12M BGE-M3 passage embeddings</strong> via an async SQLite resumable crawler. Fused four multilingual BM25 indexes (VI document, VI section, ZH, EN) with BGE-M3 dense retrieval via Reciprocal Rank Fusion, lifting document Recall@5000 across 1,200 Vietnamese queries from <code>0.7317</code> to <code>0.936</code>, then reranked with <code>bge-reranker-v2-m3</code> and BGE-M3 tri-head scoring.
               </p>
 
               <div class="kpi-grid-4">
@@ -469,7 +469,7 @@
                 </div>
                 <div class="kpi-tile">
                   <span class="heading-5 mono">1,200/1,200</span>
-                  <span class="caption-5">Byte exact SHA256 reproducibility</span>
+                  <span class="caption-5">SHA-256 verified outputs</span>
                 </div>
               </div>
 
@@ -645,32 +645,32 @@
                 <span class="caption-5 mono">2026</span>
               </div>
               <h3 class="heading-4">ITSS Service Desk</h3>
-              <p class="title-3" style="color: var(--ink-muted);">AI incident triage &amp; self service platform &middot; AI Lead &amp; System Architect</p>
+              <p class="title-3" style="color: var(--ink-muted);">AI incident triage &amp; self-service prototype &middot; Team of 3 (AI20K)</p>
               <p class="body-6">
-                Architected a multi gate <strong>LangGraph</strong> workflow (PII redaction, calibrated triage, SOP grounded RAG, human approval) routing IT incidents across <strong>6 business units</strong> with tenant isolation. Paired a deterministic rule fast path with offline first LLM fallback and Platt calibrated TF IDF retrieval over <strong>37 SOPs</strong>, persisting audit trails in PostgreSQL via FastAPI, React, and Docker.
+                Built a <strong>LangGraph</strong> workflow (PII redaction, calibrated triage, SOP-grounded RAG, human-approval step) routing IT incidents across <strong>6 business units</strong> with tenant isolation. Paired a deterministic rule fast path with LLM fallback and Platt-calibrated TF-IDF retrieval over <strong>37 SOPs</strong>, storing audit logs in PostgreSQL via FastAPI, React, and Docker.
               </p>
 
               <div class="kpi-grid-4">
                 <div class="kpi-tile">
                   <span class="heading-5 mono" data-count="98.3" data-decimals="1" data-suffix="%">98.3%</span>
-                  <span class="caption-5">Action routing accuracy</span>
+                  <span class="caption-5">Action-routing accuracy</span>
                 </div>
                 <div class="kpi-tile">
                   <span class="heading-5 mono" data-count="100" data-decimals="0" data-suffix="%">100%</span>
-                  <span class="caption-5">P1 recall (zero missed cases)</span>
+                  <span class="caption-5">P1 recall</span>
                 </div>
                 <div class="kpi-tile">
                   <span class="heading-5 mono" data-count="34.5" data-decimals="1" data-suffix=" ms">34.5 ms</span>
-                  <span class="caption-5">Rule fast path mean latency</span>
+                  <span class="caption-5">Rule fast-path mean latency</span>
                 </div>
                 <div class="kpi-tile">
                   <span class="heading-5 mono" data-count="75" data-decimals="0" data-suffix="%">75%</span>
-                  <span class="caption-5">Held out SOP match rate</span>
+                  <span class="caption-5">Held-out SOP match rate</span>
                 </div>
               </div>
 
               <p class="caption-5">
-                Evaluated on a 60 case golden set and a 30 case held out set. Mean latency of 34.5 ms reflects the offline first deterministic rule fast path; deployed as a full stack Railway prototype.
+                Evaluated on a 60-case golden set and a 30-case held-out set. Mean latency of 34.5 ms reflects the deterministic rule-based fast path; deployed as a web app prototype on Railway.
               </p>
 
               <ul class="tech-list" aria-label="Technologies used">
@@ -749,7 +749,7 @@
               </div>
               <h3 class="heading-6">Sparse Observation Sepsis Forecasting</h3>
               <p class="body-6">
-                Team research prototype (MedBridge ActiveWard). Simulated general ward sparsity (92.4% missingness) on PhysioNet 2019 ICU data; trained on Hospital A (20,336 patients) and evaluated under hospital held out cross site evaluation on Hospital B (20,000 patients, 5.71% sepsis prevalence). LightGBM + PyTorch causal GRU with nominal 90% Split Conformal intervals. Not clinically validated.
+                Team research prototype (MedBridge ActiveWard). Simulated general-ward sparsity (92.4% missingness) on PhysioNet 2019 ICU data; trained on Hospital A (20,336 patients) and evaluated on held-out Hospital B (20,000 patients, 5.71% sepsis prevalence). LightGBM + PyTorch causal GRU with nominal 90% Split Conformal intervals. Not clinically validated.
               </p>
               <div class="sub-metrics">
                 <div><strong class="title-4 mono">0.7649</strong><span class="caption-5">AUROC</span></div>
@@ -859,7 +859,7 @@
             <span class="caption-4 mono" style="color: var(--ink-muted);">2026</span>
             <div class="ledger-main">
               <span class="title-3">Road to AI 2026 (AI Guru)</span>
-              <span class="caption-2">Stage 3 Finalist &middot; Team B&#x103;ng C&aacute; Kh&ocirc; (ViBioMIR)</span>
+              <span class="caption-2">Stage 3 &middot; Team B&#x103;ng C&aacute; Kh&ocirc; (ViBioMIR)</span>
             </div>
             <span class="caption-3 mono medal-signal">Team Top 10</span>
             <span class="caption-5 mono">0.3374 Priv F2</span>
@@ -901,7 +901,7 @@
               <span class="title-3">Kaggle 2&times; Expert (Competitions &amp; Notebooks)</span>
               <span class="caption-2">Rank 1,249 / 204,576 Competitions &middot; 394 / 59,475 Notebooks (Nov 2026 snapshot)</span>
             </div>
-            <span class="caption-3 mono medal-signal">Dual Expert</span>
+            <span class="caption-3 mono medal-signal">2&times; Expert</span>
             <span class="caption-5 mono">Top 0.6% / 0.7%</span>
             <a href="https://www.kaggle.com/snnguynvnk19hl" class="btn btn-ghost button-xsm" target="_blank" rel="noopener noreferrer">Profile</a>
           </li>
@@ -1013,7 +1013,7 @@
               </svg>
             </summary>
             <p class="faq-answer body-6">
-              No. It is a local CPU FastAPI inference API with a <code>Dockerfile</code> running ONNX Runtime without a PyTorch runtime dependency. Exported model weights are mounted separately, the route field outputs a JSON deferral flag (<code>auto</code> or <code>defer_to_llm</code>) without calling an external LLM, and the test suite has 16 unit tests (12 cleaner, 4 API contract tests).
+              No. It is a local CPU FastAPI inference API with a <code>Dockerfile</code> running ONNX Runtime instead of PyTorch at inference time. Exported model weights are mounted separately, the route field outputs a JSON deferral flag (<code>auto</code> or <code>defer_to_llm</code>) without calling an external LLM, and the test suite has 16 unit tests (12 cleaner, 4 API contract tests).
             </p>
           </details>
 
@@ -1025,7 +1025,7 @@
               </svg>
             </summary>
             <p class="faq-answer body-6">
-              Dynamic PTQ INT8 collapsed Macro F1 from 60.98 to 37.50 on <code>test_2021</code> (mean absolute logit drift 1.18) due to activation outliers in fine tuned BERT feed forward layers. Enforcing a quality gate kept numerically faithful ONNX FP32 (max logit difference 1.3&times;10<sup>&minus;5</sup>) with a 1.20x CPU speedup at batch size 1 on 4 threads.
+              Dynamic PTQ INT8 collapsed Macro F1 from 60.98 to 37.50 on <code>test_2021</code> (mean absolute logit drift 1.18) due to activation outliers in fine-tuned BERT feed-forward layers. Keeping ONNX FP32 stayed close to PyTorch logits (max difference 1.3&times;10<sup>&minus;5</sup>) with a 1.20x CPU speedup at batch size 1 on 4 threads.
             </p>
           </details>
 
@@ -1037,7 +1037,7 @@
               </svg>
             </summary>
             <p class="faq-answer body-6">
-              It measures mean decision latency along the deterministic rule based fast path in offline first mode, not remote LLM API round trip time. High severity or ambiguous cases escalate to LLM fallback and human approval in the React dashboard.
+              It measures mean decision latency along the deterministic rule-based fast path, not remote LLM API round-trip time. High-severity or ambiguous cases escalate to LLM fallback and human approval in the React dashboard.
             </p>
           </details>
 
@@ -1049,7 +1049,7 @@
               </svg>
             </summary>
             <p class="faq-answer body-6">
-              We simulated general ward observation sparsity (92.4% missingness) on PhysioNet 2019 ICU data, trained on Hospital A (20,336 patients), and ran hospital held out cross site evaluation on untouched Hospital B (20,000 patients, 5.71% sepsis prevalence). Under the same protocol, ActiveWard reached 0.0719 AUPRC and 0.2620 Utility versus NEWS2 at 0.0262 AUPRC and 0.0443 Utility.
+              We simulated general-ward observation sparsity (92.4% missingness) on PhysioNet 2019 ICU data, trained on Hospital A (20,336 patients), and evaluated on held-out Hospital B (20,000 patients, 5.71% sepsis prevalence). Under the same protocol, ActiveWard reached 0.0719 AUPRC and 0.2620 Utility versus NEWS2 at 0.0262 AUPRC and 0.0443 Utility.
             </p>
           </details>
 
